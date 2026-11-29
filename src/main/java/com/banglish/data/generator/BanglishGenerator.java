@@ -92,6 +92,26 @@ public class BanglishGenerator implements Banglish {
     }
 
     /**
+     * Creates a new deterministic {@link Banglish} instance configured for Banglish/English
+     * ({@link Language#BANGLISH}) with the specified seed.
+     *
+     * @param seed initial seed for reproducibility
+     * @return a new deterministic Banglish-mode instance
+     */
+    public static Banglish getBanglishInstance(long seed) {
+        return new BanglishGenerator(Language.BANGLISH, seed);
+    }
+
+    /**
+     * Returns the shared, thread-safe instance configured for Romanized Banglish / English ({@link Language#BANGLISH}).
+     *
+     * @return the default Banglish-mode instance
+     */
+    public static Banglish getBanglishInstance() {
+        return DEFAULT_INSTANCE;
+    }
+
+    /**
      * Returns the shared, thread-safe instance configured for direct Bengali Unicode script ({@link Language#BANGLA}).
      *
      * @return the default Bangla-mode instance
@@ -181,6 +201,11 @@ public class BanglishGenerator implements Banglish {
     @Override
     public Language getLanguage() {
         return language;
+    }
+
+    @Override
+    public Banglish banglish() {
+        return withLanguage(Language.BANGLISH);
     }
 
     @Override
@@ -850,6 +875,11 @@ public class BanglishGenerator implements Banglish {
     @Override
     public UserProfile getUserProfile() {
         return buildUserProfile(isBanglaMode());
+    }
+
+    @Override
+    public UserProfile getBanglishUserProfile() {
+        return buildUserProfile(false);
     }
 
     @Override

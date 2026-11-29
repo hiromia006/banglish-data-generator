@@ -216,6 +216,14 @@ public class TextGeneratorTest {
         assertThrows(IllegalArgumentException.class, () -> generator.getBanglaTitle(4, 2));
     }
 
+    @Test(description = "BanglishWords and BanglaWords have equal vocabulary and template coverage")
+    public void testBanglishAndBanglaDatasetParity() {
+        assertEquals(com.banglish.data.generator.data.BanglishWords.VOCABULARY.size(),
+                com.banglish.data.generator.data.BanglaWords.VOCABULARY.size());
+        assertEquals(com.banglish.data.generator.data.BanglishWords.SENTENCE_TEMPLATES.size(),
+                com.banglish.data.generator.data.BanglaWords.SENTENCE_TEMPLATES.size());
+    }
+
     private boolean containsBengaliScript(String text) {
         return text.codePoints().anyMatch(cp -> cp >= 0x0980 && cp <= 0x09FF);
     }

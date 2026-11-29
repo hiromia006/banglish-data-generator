@@ -123,4 +123,10 @@ public class PhoneGeneratorTest {
         assertThrows(IllegalArgumentException.class, () -> generator.getBanglaMobileNumber(null));
         assertThrows(IllegalArgumentException.class, () -> generator.getBanglaMobileNumber("০১১"));
     }
+
+    @Test(description = "getMobileNumber accepts Bangla digit operator prefix and returns ASCII digits")
+    public void testGetMobileNumberAcceptsBanglaPrefix() {
+        String mobile = generator.getMobileNumber("০১৭");
+        assertTrue(mobile.matches("^017\\d{8}$"), "Expected 017XXXXXXXX, got: " + mobile);
+    }
 }

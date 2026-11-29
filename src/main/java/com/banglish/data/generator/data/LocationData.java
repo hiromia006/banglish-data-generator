@@ -3,6 +3,7 @@ package com.banglish.data.generator.data;
 import com.banglish.data.generator.model.District;
 import com.banglish.data.generator.model.Division;
 
+import java.text.Normalizer;
 import java.util.*;
 
 /**
@@ -364,7 +365,7 @@ public final class LocationData {
         if (districtName == null || districtName.trim().isEmpty()) {
             return null;
         }
-        String trimmed = districtName.trim();
+        String trimmed = Normalizer.normalize(districtName.trim(), Normalizer.Form.NFC);
         District banglaMatch = DISTRICT_BANGLA_MAP.get(trimmed);
         if (banglaMatch != null) {
             return banglaMatch;

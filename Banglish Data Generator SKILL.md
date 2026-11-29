@@ -9,7 +9,7 @@ description: Build, test, document, run, and maintain a reusable Java library th
 
 **Project Name:** `banglish-data-generator` (Display: **Banglish Data Generator**)  
 **Root Folder:** `banglish-data-generator/`  
-**Current Implementation Status:** Complete & Verified (v1.0.0, 142/142 Tests Passing)
+**Current Implementation Status:** Complete & Verified (v1.0.0, 144/144 Tests Passing)
 
 ## Purpose
 
@@ -181,7 +181,7 @@ Generates authentic Bengali Unicode script (`U+0980`–`U+09FF`) directly across
   - `BanglaGenerator.getInstance()` / `BanglaGenerator.getInstance(seed)`
   - `BanglishGenerator.getBanglaInstance()` / `BanglishGenerator.getBanglaInstance(seed)`
   - `BanglishGenerator.getInstance(Language.BANGLA)` / `BanglishGenerator.getInstance(Language.BANGLA, seed)`
-  - `banglish.bangla()` / `banglish.withLanguage(Language)` / `banglish.getLanguage()`
+  - `banglish.bangla()` / `banglish.banglish()` / `banglish.withLanguage(Language)` / `banglish.getLanguage()`
 - **Direct `getBangla*` Methods on `Banglish`**:
   - Text (`BanglaWords.java`, `TextGenerator.java`): `getBanglaWord()`, `getBanglaWords(min, max)`, `getBanglaSentence()` (ending in `।` or `?`), `getBanglaSentences(min, max)`, `getBanglaParagraph()`, `getBanglaParagraphs(min, max)`, `getBanglaTitle(min, max)`
   - Names (`BanglaNames.java`, `NameGenerator.java`): `getBanglaName()`, `getBanglaFirstName()`, `getBanglaLastName()`, `getBanglaMaleName()`, `getBanglaFemaleName()`
@@ -197,7 +197,7 @@ Implemented across `ProfileGenerator.java`, `FinanceGenerator.java`, `LocationGe
 - **Work & Education**: `getOccupation()`, `getEducationLevel()`, `getCompanyName()` (and `getBangla*` counterparts)
 - **Street & Full Address**: `getStreetAddress()`, `getStreetAddress(district)`, `getFullAddress()`, `getFullAddress(district)` (and `getBangla*` counterparts)
 - **Tax, Finance & Transport**: `getTinNumber()` (12-digit e-TIN), `getBankName()`, `getBankAccountNumber()` (13 digits), `getMfsProvider()`, `getTakaAmount()`, `getTakaAmount(min, max)`, `getVehicleNumber()` (BRTA Metro format), plus `getBangla*` counterparts
-- **Composite Profile**: `getUserProfile()` / `getBanglaUserProfile()` returning an immutable `UserProfile` POJO with mutually consistent address/location fields.
+- **Composite Profile**: `getUserProfile()` / `getBanglishUserProfile()` / `getBanglaUserProfile()` returning an immutable `UserProfile` POJO with mutually consistent address/location fields.
 
 ## Architecture and File Structure
 
@@ -326,7 +326,7 @@ Both build systems are fully configured and verified independently:
   mvn clean test package
   ```
 
-Test suite status: **142 tests executed, 0 failures, 0 errors, 0 skipped**.
+Test suite status: **144 tests executed, 0 failures, 0 errors, 0 skipped**.
 
 ### Local Publishing
 

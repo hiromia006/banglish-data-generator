@@ -258,6 +258,18 @@ public class BanglishGeneratorTest {
         assertTrue(bnProfile.getFullAddress().contains(bnProfile.getDistrict()));
         assertTrue(bnProfile.getFullAddress().contains(bnProfile.getPostalCode()));
         assertNotNull(banglish.getBanglaUserProfile());
+
+        // Symmetric Banglish view & factory parity from Bangla mode
+        assertSame(BanglishGenerator.getBanglishInstance(), banglish);
+        assertEquals(BanglishGenerator.getBanglishInstance(42L).getSentence(),
+                BanglishGenerator.getInstance(42L).getSentence());
+        Banglish switchedBack = bangla.banglish();
+        assertEquals(switchedBack.getLanguage(), Language.BANGLISH);
+        assertEquals(switchedBack.getCountry(), "Bangladesh");
+        assertFalse(containsBengali(switchedBack.getSentence()));
+        UserProfile enFromBangla = bangla.getBanglishUserProfile();
+        assertEquals(enFromBangla.getCountry(), "Bangladesh");
+        assertFalse(containsBengali(enFromBangla.getFullName()));
     }
 
     private boolean containsBengali(String text) {

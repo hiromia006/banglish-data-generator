@@ -32,6 +32,14 @@ public interface Banglish {
     Language getLanguage();
 
     /**
+     * Returns a {@link Banglish} view configured for Romanized Banglish / English ({@link Language#BANGLISH})
+     * sharing the underlying random source.
+     *
+     * @return a Banglish-mode generator view
+     */
+    Banglish banglish();
+
+    /**
      * Returns a {@link Banglish} view configured for direct Bengali Unicode script ({@link Language#BANGLA})
      * sharing the underlying random source.
      *
@@ -725,6 +733,13 @@ public interface Banglish {
      * @return synthetic user profile record
      */
     UserProfile getUserProfile();
+
+    /**
+     * Generates a complete, internally consistent {@link UserProfile} in Romanized Banglish / English.
+     *
+     * @return synthetic Banglish/English user profile record
+     */
+    UserProfile getBanglishUserProfile();
 
     /**
      * Generates a complete, internally consistent {@link UserProfile} in Bengali Unicode script (বাংলা).

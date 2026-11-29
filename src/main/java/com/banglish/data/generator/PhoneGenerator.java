@@ -78,7 +78,8 @@ public class PhoneGenerator {
      * @throws IllegalArgumentException if the prefix is null, blank, or not in the supported operator list
      */
     public String getMobileNumber(String operatorPrefix) {
-        if (!PhonePrefixes.isValidPrefix(operatorPrefix)) {
+        String normalized = operatorPrefix == null ? null : BanglaNumerals.toAsciiDigits(operatorPrefix);
+        if (!PhonePrefixes.isValidPrefix(normalized)) {
             throw new IllegalArgumentException("Invalid operator prefix: '" + operatorPrefix +
                     "'. Must be one of: " + PhonePrefixes.OPERATOR_PREFIXES);
         }
@@ -86,7 +87,7 @@ public class PhoneGenerator {
         synchronized (random) {
             remainingDigits = random.nextInt(100_000_000);
         }
-        return String.format("%s%08d", operatorPrefix.trim(), remainingDigits);
+        return String.format("%s%08d", normalized.trim(), remainingDigits);
     }
 
     /**

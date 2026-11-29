@@ -296,7 +296,7 @@ Ready-to-use generators for registration, KYC, e-commerce, banking, and transpor
 | **Work & Education** | `getOccupation()`, `getEducationLevel()`, `getCompanyName()` | `getBanglaOccupation()`, `getBanglaEducationLevel()`, `getBanglaCompanyName()` |
 | **Street & Full Address** | `getStreetAddress()`, `getStreetAddress(district)`, `getFullAddress()`, `getFullAddress(district)` | `getBanglaStreetAddress()`, `getBanglaStreetAddress(district)`, `getBanglaFullAddress()`, `getBanglaFullAddress(district)` |
 | **Tax, Finance & Transport** | `getTinNumber()`, `getBankName()`, `getBankAccountNumber()`, `getMfsProvider()`, `getTakaAmount()`, `getTakaAmount(min, max)`, `getVehicleNumber()` | `getBanglaTinNumber()`, `getBanglaBankName()`, `getBanglaBankAccountNumber()`, `getBanglaMfsProvider()`, `getBanglaTakaAmount()`, `getBanglaTakaAmount(min, max)`, `getBanglaVehicleNumber()` |
-| **Composite Profile POJO** | `getUserProfile()` | `getBanglaUserProfile()` |
+| **Composite Profile POJO** | `getUserProfile()`, `getBanglishUserProfile()` | `getBanglaUserProfile()` |
 
 ```java
 Banglish banglish = BanglishGenerator.getInstance();

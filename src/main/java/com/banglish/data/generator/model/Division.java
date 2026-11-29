@@ -1,5 +1,7 @@
 package com.banglish.data.generator.model;
 
+import java.text.Normalizer;
+
 /**
  * Represents the eight administrative divisions of Bangladesh.
  */
@@ -50,7 +52,7 @@ public enum Division {
         if (name == null || name.trim().isEmpty()) {
             throw new IllegalArgumentException("Division name must not be null or blank");
         }
-        String cleaned = name.trim();
+        String cleaned = Normalizer.normalize(name.trim(), Normalizer.Form.NFC);
         for (Division div : values()) {
             if (div.displayName.equalsIgnoreCase(cleaned)
                     || div.banglaName.equals(cleaned)

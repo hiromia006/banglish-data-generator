@@ -143,4 +143,80 @@ public class TextGeneratorTest {
         assertThrows(IllegalArgumentException.class, () -> generator.getTitle(-1, 2));
         assertThrows(IllegalArgumentException.class, () -> generator.getTitle(4, 2));
     }
+
+    // =========================================================================
+    // Direct Bangla (বাংলা) Text Tests
+    // =========================================================================
+
+    @Test(description = "getBanglaWord returns non-empty Bengali script word")
+    public void testGetBanglaWord() {
+        for (int i = 0; i < 50; i++) {
+            String word = generator.getBanglaWord();
+            assertNotNull(word);
+            assertFalse(word.isBlank());
+            assertTrue(containsBengaliScript(word), "Expected Bengali Unicode script in: " + word);
+        }
+    }
+
+    @Test(description = "getBanglaWords returns correct word count range without immediate repeat")
+    public void testGetBanglaWords() {
+        assertEquals(generator.getBanglaWords(0, 0), "");
+        for (int i = 0; i < 20; i++) {
+            String words = generator.getBanglaWords(5, 10);
+            assertNotNull(words);
+            String[] split = words.split(" ");
+            assertTrue(split.length >= 5 && split.length <= 10,
+                    "Expected 5-10 Bangla words, got: " + split.length);
+            for (int j = 1; j < split.length; j++) {
+                assertNotEquals(split[j], split[j - 1], "Found immediate repeat: " + split[j]);
+            }
+        }
+    }
+
+    @Test(dataProvider = "invalidRanges", description = "getBanglaWords throws IllegalArgumentException for invalid ranges")
+    public void testGetBanglaWordsInvalidRange(int min, int max) {
+        assertThrows(IllegalArgumentException.class, () -> generator.getBanglaWords(min, max));
+    }
+
+    @Test(description = "getBanglaSentence returns Bengali script ending with dari or question mark")
+    public void testGetBanglaSentence() {
+        for (int i = 0; i < 50; i++) {
+            String sentence = generator.getBanglaSentence();
+            assertNotNull(sentence);
+            assertFalse(sentence.isBlank());
+            assertTrue(containsBengaliScript(sentence), "Expected Bengali script: " + sentence);
+            char last = sentence.charAt(sentence.length() - 1);
+            assertTrue(last == '।' || last == '?',
+                    "Bangla sentence must end with । or ?, but ended with: " + last);
+        }
+    }
+
+    @Test(description = "getBanglaSentences, getBanglaParagraph, getBanglaParagraphs, and getBanglaTitle work correctly")
+    public void testBanglaSentencesParagraphsAndTitle() {
+        String sentences = generator.getBanglaSentences(3, 3);
+        assertNotNull(sentences);
+        assertFalse(sentences.isBlank());
+        assertTrue(containsBengaliScript(sentences));
+
+        String paragraph = generator.getBanglaParagraph();
+        assertNotNull(paragraph);
+        assertTrue(paragraph.length() > 20);
+        assertTrue(containsBengaliScript(paragraph));
+
+        String paragraphs = generator.getBanglaParagraphs(2, 2);
+        assertEquals(paragraphs.split("\n\n").length, 2);
+
+        String title = generator.getBanglaTitle(3, 6);
+        String[] titleWords = title.split(" ");
+        assertTrue(titleWords.length >= 3 && titleWords.length <= 6);
+        assertTrue(containsBengaliScript(title));
+
+        assertThrows(IllegalArgumentException.class, () -> generator.getBanglaSentences(-1, 2));
+        assertThrows(IllegalArgumentException.class, () -> generator.getBanglaParagraphs(3, 1));
+        assertThrows(IllegalArgumentException.class, () -> generator.getBanglaTitle(4, 2));
+    }
+
+    private boolean containsBengaliScript(String text) {
+        return text.codePoints().anyMatch(cp -> cp >= 0x0980 && cp <= 0x09FF);
+    }
 }

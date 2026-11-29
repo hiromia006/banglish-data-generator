@@ -1,5 +1,6 @@
 package com.banglish.data.generator;
 
+import com.banglish.data.generator.data.BanglaNumerals;
 import com.banglish.data.generator.data.IdentificationData;
 import com.banglish.data.generator.model.CitizenIdentification;
 
@@ -299,6 +300,48 @@ public class IdentificationGenerator {
                 getPassportNumber(),
                 getDrivingLicenseNumber()
         );
+    }
+
+    // =========================================================================
+    // 7. Direct Bangla (বাংলা) Numeral Variants
+    // =========================================================================
+
+    /**
+     * Generates a standard 17-digit Bangladesh National ID (NID) number in Bengali Unicode digits.
+     *
+     * @return 17-digit National ID number string in Bangla digits
+     */
+    public String getBanglaNationalIdNumber() {
+        return BanglaNumerals.toBanglaDigits(getNationalIdNumber());
+    }
+
+    /**
+     * Generates a Bangladesh National ID number in Bengali Unicode digits with the specified digit length (10, 13, or 17).
+     *
+     * @param length desired digit count (10, 13, or 17)
+     * @return National ID number string in Bangla digits
+     * @throws IllegalArgumentException if length is not 10, 13, or 17
+     */
+    public String getBanglaNationalIdNumber(int length) {
+        return BanglaNumerals.toBanglaDigits(getNationalIdNumber(length));
+    }
+
+    /**
+     * Generates a standard 17-digit Bangladesh Birth Registration Number in Bengali Unicode digits.
+     *
+     * @return 17-digit birth registration number string in Bangla digits
+     */
+    public String getBanglaBirthRegistrationNumber() {
+        return BanglaNumerals.toBanglaDigits(getBirthRegistrationNumber());
+    }
+
+    /**
+     * Generates a standard 10-digit Bangladesh Smart NID Card Number in Bengali Unicode digits.
+     *
+     * @return 10-digit Smart NID card number string in Bangla digits
+     */
+    public String getBanglaSmartCardNumber() {
+        return BanglaNumerals.toBanglaDigits(getSmartCardNumber());
     }
 
     // =========================================================================

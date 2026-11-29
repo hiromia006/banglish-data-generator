@@ -59,6 +59,12 @@ public class ThreadSafetyTest {
                     assertEquals(dl.length(), 9);
 
                     assertNotNull(banglish.getCitizenIdentification());
+
+                    assertNotNull(banglish.getBanglaSentence());
+                    assertNotNull(banglish.getBanglaName());
+                    assertNotNull(banglish.getBanglaDistrict());
+                    assertEquals(banglish.getBanglaMobileNumber().length(), 11);
+                    assertEquals(banglish.getBanglaZipCode().length(), 4);
                 }
                 return null;
             }));

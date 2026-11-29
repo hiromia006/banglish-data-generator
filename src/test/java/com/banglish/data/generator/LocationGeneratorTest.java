@@ -127,4 +127,47 @@ public class LocationGeneratorTest {
         assertThrows(IllegalArgumentException.class, () -> generator.getCity(district));
         assertThrows(IllegalArgumentException.class, () -> generator.getCitiesByDistrict(district));
     }
+
+    // =========================================================================
+    // Direct Bangla (বাংলা) Location Tests
+    // =========================================================================
+
+    @Test(description = "getBanglaCountry returns বাংলাদেশ")
+    public void testGetBanglaCountry() {
+        assertEquals(generator.getBanglaCountry(), "বাংলাদেশ");
+    }
+
+    @Test(description = "All 8 divisions support Bangla names and lookup")
+    public void testBanglaDivisions() {
+        for (Division div : Division.values()) {
+            assertNotNull(div.getBanglaName());
+            assertFalse(div.getBanglaName().isBlank());
+            assertEquals(Division.fromString(div.getBanglaName()), div);
+        }
+        for (int i = 0; i < 30; i++) {
+            String banglaDiv = generator.getBanglaDivision();
+            assertNotNull(Division.fromString(banglaDiv));
+        }
+    }
+
+    @Test(description = "All 64 districts and cities have Bangla names and support Bangla lookup")
+    public void testBanglaDistrictsAndCities() {
+        for (District d : LocationData.getAllDistricts()) {
+            assertFalse(d.getBanglaName().isBlank());
+            assertFalse(d.getBanglaCities().isEmpty());
+            assertEquals(LocationData.findDistrict(d.getBanglaName()), d);
+
+            String banglaCity = generator.getBanglaCity(d.getBanglaName());
+            assertTrue(d.getBanglaCities().contains(banglaCity));
+        }
+        assertEquals(generator.getBanglaDistrictsByDivision("ঢাকা").size(), 13);
+        assertTrue(generator.getBanglaDistrictsByDivision("Dhaka").contains("ঢাকা"));
+        assertTrue(generator.getBanglaCitiesByDistrict("ঢাকা").contains("ধানমন্ডি"));
+
+        assertNotNull(generator.getBanglaCity());
+        assertTrue(LocationData.getAllBanglaCities().contains(generator.getBanglaCity()));
+        assertNotNull(generator.getBanglaDistrict());
+        assertNotNull(LocationData.findDistrict(generator.getBanglaDistrict()));
+        assertNotNull(generator.getBanglaDistrict("চট্টগ্রাম"));
+    }
 }

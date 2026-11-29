@@ -78,8 +78,28 @@ public class Main {
         System.out.println("Citizen POJO       : " + banglish.getCitizenIdentification());
         System.out.println();
 
-        // 7. Deterministic Seeding Demo
-        System.out.println("--- [7. Deterministic Seed Demo (Seed = 2026L)] ---");
+        // 7. Direct Bangla (বাংলা) Support
+        Banglish bangla = BanglaGenerator.getInstance();
+        System.out.println("--- [7. Direct Bangla (বাংলা) Support] ---");
+        System.out.println("Bangla Word        : " + bangla.getWord());
+        System.out.println("Bangla Words (4-6) : " + bangla.getWords(4, 6));
+        System.out.println("Bangla Sentence    : " + bangla.getSentence());
+        System.out.println("Bangla Title       : " + bangla.getTitle(3, 5));
+        System.out.println("Bangla Name        : " + bangla.getName());
+        System.out.println("Bangla Male Name   : " + bangla.getMaleName());
+        System.out.println("Bangla Female Name : " + bangla.getFemaleName());
+        System.out.println("Bangla Country     : " + bangla.getCountry());
+        System.out.println("Bangla Division    : " + bangla.getDivision());
+        System.out.println("Bangla District    : " + bangla.getDistrict());
+        System.out.println("Bangla City        : " + bangla.getCity());
+        System.out.println("Bangla Mobile      : " + bangla.getBanglaMobileNumber());
+        System.out.println("Bangla Intl Phone  : " + bangla.getBanglaPhoneWithCountryCode());
+        System.out.println("Bangla Postal Code : " + bangla.getBanglaZipCode("ঢাকা"));
+        System.out.println("Bangla NID (17d)   : " + bangla.getBanglaNationalIdNumber());
+        System.out.println();
+
+        // 8. Deterministic Seeding Demo
+        System.out.println("--- [8. Deterministic Seed Demo (Seed = 2026L)] ---");
         Banglish seedA = BanglishGenerator.getInstance(2026L);
         Banglish seedB = BanglishGenerator.getInstance(2026L);
         System.out.println("Run A Sentence     : " + seedA.getSentence());

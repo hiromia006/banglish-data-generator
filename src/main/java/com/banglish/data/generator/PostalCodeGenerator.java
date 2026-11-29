@@ -1,5 +1,6 @@
 package com.banglish.data.generator;
 
+import com.banglish.data.generator.data.BanglaNumerals;
 import com.banglish.data.generator.data.LocationData;
 import com.banglish.data.generator.model.District;
 
@@ -68,5 +69,36 @@ public class PostalCodeGenerator {
             index = random.nextInt(districtCodes.size());
         }
         return districtCodes.get(index);
+    }
+
+    /**
+     * Generates a 4-digit postal code formatted in Bengali Unicode digits (e.g., {@code ১২০৫})
+     * randomly selected from verified Bangladesh Post Office data.
+     *
+     * @return a verified 4-digit Bangla postal code string
+     */
+    public String getBanglaZipCode() {
+        return BanglaNumerals.toBanglaDigits(getZipCode());
+    }
+
+    /**
+     * Alias for {@link #getBanglaZipCode()}.
+     *
+     * @return a verified 4-digit Bangla postal code string
+     */
+    public String getBanglaPostalCode() {
+        return getBanglaZipCode();
+    }
+
+    /**
+     * Generates a verified 4-digit postal code in Bengali Unicode digits for the specified
+     * Bangladesh district (accepted in English or Bangla, e.g. {@code "Dhaka"} or {@code "ঢাকা"}).
+     *
+     * @param district the name of the district
+     * @return a 4-digit Bangla postal code for that district
+     * @throws IllegalArgumentException if the district is null, blank, or not recognized
+     */
+    public String getBanglaZipCode(String district) {
+        return BanglaNumerals.toBanglaDigits(getZipCode(district));
     }
 }

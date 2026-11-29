@@ -340,6 +340,12 @@ public class IdentificationGeneratorTest {
         String smart = generator.getBanglaSmartCardNumber();
         assertTrue(smart.matches("^[১-৯][০-৯]{9}$"), "Expected 10 Bangla digits: " + smart);
 
+        String tin = generator.getTinNumber();
+        assertTrue(tin.matches("^[1-9][0-9]{11}$"), "Expected 12-digit e-TIN: " + tin);
+
+        String bnTin = generator.getBanglaTinNumber();
+        assertTrue(bnTin.matches("^[১-৯][০-৯]{11}$"), "Expected 12-digit Bangla e-TIN: " + bnTin);
+
         assertThrows(IllegalArgumentException.class, () -> generator.getBanglaNationalIdNumber(11));
     }
 }

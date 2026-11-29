@@ -344,6 +344,29 @@ public class IdentificationGenerator {
         return BanglaNumerals.toBanglaDigits(getSmartCardNumber());
     }
 
+    /**
+     * Generates a synthetic 12-digit Bangladesh e-TIN (Tax Identification Number)
+     * starting with a non-zero digit ({@code 1–9}).
+     *
+     * @return 12-digit TIN number string
+     */
+    public String getTinNumber() {
+        int firstDigit;
+        synchronized (random) {
+            firstDigit = 1 + random.nextInt(9);
+        }
+        return firstDigit + generateDigits(11);
+    }
+
+    /**
+     * Generates a synthetic 12-digit Bangladesh e-TIN in Bengali Unicode digits.
+     *
+     * @return 12-digit Bangla TIN number string
+     */
+    public String getBanglaTinNumber() {
+        return BanglaNumerals.toBanglaDigits(getTinNumber());
+    }
+
     // =========================================================================
     // Internal Helper
     // =========================================================================

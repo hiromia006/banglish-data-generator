@@ -285,6 +285,36 @@ Generate Bengali Unicode script (`U+0980`–`U+09FF`) directly in three ways:
 
 Note: Division and district lookup methods (`getDistrict(division)`, `getDistrictsByDivision(division)`, `getCity(district)`, `getCitiesByDistrict(district)`, `getZipCode(district)`) accept both English and Bangla names (e.g. `"Dhaka"` or `"ঢাকা"`).
 
+### 8. Extended Form Input Fields (Banglish & Bangla)
+
+Ready-to-use generators for registration, KYC, e-commerce, banking, and transport form fields in both Banglish/English and Bangla:
+
+| Category | Banglish / English Methods | Direct Bangla Methods |
+|---|---|---|
+| **Digital Identity** | `getEmail()`, `getUsername()` | *(ASCII standard)* |
+| **Family & Personal** | `getFatherName()`, `getMotherName()`, `getGender()`, `getBloodGroup()`, `getDateOfBirth()`, `getMaritalStatus()`, `getReligion()`, `getNationality()` | `getBanglaFatherName()`, `getBanglaMotherName()`, `getBanglaGender()`, `getBanglaBloodGroup()`, `getBanglaDateOfBirth()`, `getBanglaMaritalStatus()`, `getBanglaReligion()`, `getBanglaNationality()` |
+| **Work & Education** | `getOccupation()`, `getEducationLevel()`, `getCompanyName()` | `getBanglaOccupation()`, `getBanglaEducationLevel()`, `getBanglaCompanyName()` |
+| **Street & Full Address** | `getStreetAddress()`, `getStreetAddress(district)`, `getFullAddress()`, `getFullAddress(district)` | `getBanglaStreetAddress()`, `getBanglaStreetAddress(district)`, `getBanglaFullAddress()`, `getBanglaFullAddress(district)` |
+| **Tax, Finance & Transport** | `getTinNumber()`, `getBankName()`, `getBankAccountNumber()`, `getMfsProvider()`, `getTakaAmount()`, `getTakaAmount(min, max)`, `getVehicleNumber()` | `getBanglaTinNumber()`, `getBanglaBankName()`, `getBanglaBankAccountNumber()`, `getBanglaMfsProvider()`, `getBanglaTakaAmount()`, `getBanglaTakaAmount(min, max)`, `getBanglaVehicleNumber()` |
+| **Composite Profile POJO** | `getUserProfile()` | `getBanglaUserProfile()` |
+
+```java
+Banglish banglish = BanglishGenerator.getInstance();
+Banglish bangla = BanglaGenerator.getInstance();
+
+// Banglish / English profile & address
+UserProfile profile = banglish.getUserProfile();
+String address = banglish.getFullAddress("Dhaka"); // e.g. "House 24, Road 7, Block B, Dhanmondi, Dhaka-1205, Bangladesh"
+String tin = banglish.getTinNumber();              // 12-digit e-TIN
+String mfs = banglish.getMfsProvider();            // e.g. "bKash", "Nagad"
+String vehicle = banglish.getVehicleNumber();      // e.g. "Dhaka Metro-Ga-14-3582"
+
+// Direct Bangla profile & form inputs
+UserProfile banglaProfile = bangla.getUserProfile();
+String banglaAddress = bangla.getFullAddress("ঢাকা"); // e.g. "বাড়ি ৪৮, রোড ৪, ব্লক জ, ধানমন্ডি, ঢাকা-১২০৫, বাংলাদেশ"
+String banglaAmount = bangla.getTakaAmount();         // e.g. "৳ ৮,০৩০"
+```
+
 ---
 
 ## Deterministic Seeding & Thread Safety

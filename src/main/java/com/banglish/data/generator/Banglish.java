@@ -2,6 +2,7 @@ package com.banglish.data.generator;
 
 import com.banglish.data.generator.model.CitizenIdentification;
 import com.banglish.data.generator.model.Language;
+import com.banglish.data.generator.model.UserProfile;
 
 import java.util.List;
 
@@ -663,4 +664,72 @@ public interface Banglish {
      * @return 10-digit Bangla Smart NID string
      */
     String getBanglaSmartCardNumber();
+
+    // =========================================================================
+    // 8. Extended Form Input Fields (Banglish/English & Direct Bangla)
+    // =========================================================================
+
+    String getStreetAddress();
+    String getStreetAddress(String district);
+    String getFullAddress();
+    String getFullAddress(String district);
+    String getBanglaStreetAddress();
+    String getBanglaStreetAddress(String district);
+    String getBanglaFullAddress();
+    String getBanglaFullAddress(String district);
+
+    String getEmail();
+    String getUsername();
+    String getFatherName();
+    String getMotherName();
+    String getGender();
+    String getBloodGroup();
+    String getDateOfBirth();
+    String getMaritalStatus();
+    String getReligion();
+    String getNationality();
+    String getOccupation();
+    String getEducationLevel();
+    String getCompanyName();
+
+    String getBanglaFatherName();
+    String getBanglaMotherName();
+    String getBanglaGender();
+    String getBanglaBloodGroup();
+    String getBanglaDateOfBirth();
+    String getBanglaMaritalStatus();
+    String getBanglaReligion();
+    String getBanglaNationality();
+    String getBanglaOccupation();
+    String getBanglaEducationLevel();
+    String getBanglaCompanyName();
+
+    String getTinNumber();
+    String getBanglaTinNumber();
+    String getBankName();
+    String getBanglaBankName();
+    String getBankAccountNumber();
+    String getBanglaBankAccountNumber();
+    String getMfsProvider();
+    String getBanglaMfsProvider();
+    String getTakaAmount();
+    String getTakaAmount(int min, int max);
+    String getBanglaTakaAmount();
+    String getBanglaTakaAmount(int min, int max);
+    String getVehicleNumber();
+    String getBanglaVehicleNumber();
+
+    /**
+     * Generates a complete, internally consistent {@link UserProfile} in the active language mode.
+     *
+     * @return synthetic user profile record
+     */
+    UserProfile getUserProfile();
+
+    /**
+     * Generates a complete, internally consistent {@link UserProfile} in Bengali Unicode script (বাংলা).
+     *
+     * @return synthetic Bangla user profile record
+     */
+    UserProfile getBanglaUserProfile();
 }

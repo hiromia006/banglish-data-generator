@@ -170,4 +170,25 @@ public class LocationGeneratorTest {
         assertNotNull(LocationData.findDistrict(generator.getBanglaDistrict()));
         assertNotNull(generator.getBanglaDistrict("চট্টগ্রাম"));
     }
+
+    @Test(description = "Street and full addresses work consistently in English and Bangla")
+    public void testStreetAndFullAddresses() {
+        String street = generator.getStreetAddress();
+        assertTrue(street.startsWith("House "), "Unexpected street format: " + street);
+        assertTrue(generator.getStreetAddress("Dhaka").contains("House "));
+
+        String full = generator.getFullAddress("Dhaka");
+        assertTrue(full.contains("Dhaka-"));
+        assertTrue(full.endsWith(", Bangladesh"));
+        assertNotNull(generator.getFullAddress());
+
+        String bnStreet = generator.getBanglaStreetAddress("ঢাকা");
+        assertTrue(bnStreet.startsWith("বাড়ি "), "Unexpected Bangla street: " + bnStreet);
+        assertNotNull(generator.getBanglaStreetAddress());
+
+        String bnFull = generator.getBanglaFullAddress("ঢাকা");
+        assertTrue(bnFull.contains("ঢাকা-"));
+        assertTrue(bnFull.endsWith(", বাংলাদেশ"));
+        assertNotNull(generator.getBanglaFullAddress());
+    }
 }

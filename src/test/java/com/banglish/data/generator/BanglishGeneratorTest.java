@@ -1,6 +1,7 @@
 package com.banglish.data.generator;
 
 import com.banglish.data.generator.model.Language;
+import com.banglish.data.generator.model.UserProfile;
 import org.testng.annotations.Test;
 
 import static org.testng.Assert.*;
@@ -193,6 +194,70 @@ public class BanglishGeneratorTest {
         assertEquals(b1.getBanglaMobileNumber(), b2.getBanglaMobileNumber());
         assertEquals(b1.getBanglaZipCode(), b2.getBanglaZipCode());
         assertEquals(b1.getBanglaNationalIdNumber(), b2.getBanglaNationalIdNumber());
+    }
+
+    @Test(description = "Extended form input fields and UserProfile work in both Banglish and Bangla modes")
+    public void testExtendedInputFieldsAndUserProfile() {
+        Banglish banglish = BanglishGenerator.getInstance();
+        Banglish bangla = BanglaGenerator.getInstance();
+
+        // Banglish / English mode
+        assertTrue(banglish.getEmail().contains("@"));
+        assertTrue(banglish.getUsername().contains("_"));
+        assertFalse(containsBengali(banglish.getFatherName()));
+        assertFalse(containsBengali(banglish.getMotherName()));
+        assertFalse(containsBengali(banglish.getGender()));
+        assertFalse(containsBengali(banglish.getBloodGroup()));
+        assertTrue(banglish.getDateOfBirth().matches("^\\d{4}-\\d{2}-\\d{2}$"));
+        assertFalse(containsBengali(banglish.getMaritalStatus()));
+        assertFalse(containsBengali(banglish.getReligion()));
+        assertEquals(banglish.getNationality(), "Bangladeshi");
+        assertFalse(containsBengali(banglish.getOccupation()));
+        assertFalse(containsBengali(banglish.getEducationLevel()));
+        assertFalse(containsBengali(banglish.getCompanyName()));
+        assertTrue(banglish.getStreetAddress().startsWith("House "));
+        assertTrue(banglish.getFullAddress().endsWith(", Bangladesh"));
+        assertTrue(banglish.getTinNumber().matches("^[1-9][0-9]{11}$"));
+        assertFalse(containsBengali(banglish.getBankName()));
+        assertTrue(banglish.getBankAccountNumber().matches("^[1-9][0-9]{12}$"));
+        assertFalse(containsBengali(banglish.getMfsProvider()));
+        assertTrue(banglish.getTakaAmount(100, 500).startsWith("৳ "));
+        assertFalse(containsBengali(banglish.getVehicleNumber()));
+
+        UserProfile enProfile = banglish.getUserProfile();
+        assertNotNull(enProfile);
+        assertEquals(enProfile.getCountry(), "Bangladesh");
+        assertTrue(enProfile.getFullAddress().contains(enProfile.getDistrict()));
+        assertTrue(enProfile.getFullAddress().contains(enProfile.getPostalCode()));
+
+        // Direct Bangla mode & explicit getBangla* methods
+        assertTrue(containsBengali(bangla.getFatherName()));
+        assertTrue(containsBengali(bangla.getMotherName()));
+        assertTrue(containsBengali(bangla.getGender()));
+        assertTrue(containsBengali(bangla.getBloodGroup()));
+        assertTrue(bangla.getDateOfBirth().matches("^[০-৯]{2}-[০-৯]{2}-[০-৯]{4}$"));
+        assertTrue(containsBengali(bangla.getMaritalStatus()));
+        assertTrue(containsBengali(bangla.getReligion()));
+        assertEquals(bangla.getNationality(), "বাংলাদেশি");
+        assertTrue(containsBengali(bangla.getOccupation()));
+        assertTrue(containsBengali(bangla.getEducationLevel()));
+        assertTrue(containsBengali(bangla.getCompanyName()));
+        assertTrue(bangla.getStreetAddress().startsWith("বাড়ি "));
+        assertTrue(bangla.getFullAddress().endsWith(", বাংলাদেশ"));
+        assertTrue(banglish.getBanglaTinNumber().matches("^[১-৯][০-৯]{11}$"));
+        assertTrue(containsBengali(bangla.getBankName()));
+        assertTrue(banglish.getBanglaBankAccountNumber().matches("^[১-৯][০-৯]{12}$"));
+        assertTrue(containsBengali(bangla.getMfsProvider()));
+        assertTrue(bangla.getTakaAmount(100, 500).matches("^৳ [০-৯,]+$"));
+        assertTrue(containsBengali(bangla.getVehicleNumber()));
+
+        UserProfile bnProfile = bangla.getUserProfile();
+        assertEquals(bnProfile.getCountry(), "বাংলাদেশ");
+        assertTrue(containsBengali(bnProfile.getFullName()));
+        assertTrue(containsBengali(bnProfile.getFullAddress()));
+        assertTrue(bnProfile.getFullAddress().contains(bnProfile.getDistrict()));
+        assertTrue(bnProfile.getFullAddress().contains(bnProfile.getPostalCode()));
+        assertNotNull(banglish.getBanglaUserProfile());
     }
 
     private boolean containsBengali(String text) {

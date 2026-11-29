@@ -1,7 +1,11 @@
 package com.banglish.data.generator;
 
+import com.banglish.data.generator.data.BanglaNumerals;
+import com.banglish.data.generator.data.LocationData;
 import com.banglish.data.generator.model.CitizenIdentification;
+import com.banglish.data.generator.model.District;
 import com.banglish.data.generator.model.Language;
+import com.banglish.data.generator.model.UserProfile;
 
 import java.util.List;
 import java.util.Objects;
@@ -42,6 +46,8 @@ public class BanglishGenerator implements Banglish {
     private final PostalCodeGenerator postalCodeGenerator;
     private final LocationGenerator locationGenerator;
     private final IdentificationGenerator identificationGenerator;
+    private final ProfileGenerator profileGenerator;
+    private final FinanceGenerator financeGenerator;
 
     /**
      * Returns the shared, thread-safe default instance of {@link Banglish} (in {@link Language#BANGLISH} mode).
@@ -164,6 +170,8 @@ public class BanglishGenerator implements Banglish {
         this.postalCodeGenerator = new PostalCodeGenerator(random);
         this.locationGenerator = new LocationGenerator(random);
         this.identificationGenerator = new IdentificationGenerator(random);
+        this.profileGenerator = new ProfileGenerator(random);
+        this.financeGenerator = new FinanceGenerator(random);
     }
 
     // =========================================================================
@@ -603,5 +611,292 @@ public class BanglishGenerator implements Banglish {
     @Override
     public String getBanglaSmartCardNumber() {
         return identificationGenerator.getBanglaSmartCardNumber();
+    }
+
+    // =========================================================================
+    // Extended Form Input Fields (Banglish/English & Direct Bangla)
+    // =========================================================================
+
+    @Override
+    public String getStreetAddress() {
+        return isBanglaMode() ? locationGenerator.getBanglaStreetAddress() : locationGenerator.getStreetAddress();
+    }
+
+    @Override
+    public String getStreetAddress(String district) {
+        return isBanglaMode() ? locationGenerator.getBanglaStreetAddress(district) : locationGenerator.getStreetAddress(district);
+    }
+
+    @Override
+    public String getFullAddress() {
+        return isBanglaMode() ? locationGenerator.getBanglaFullAddress() : locationGenerator.getFullAddress();
+    }
+
+    @Override
+    public String getFullAddress(String district) {
+        return isBanglaMode() ? locationGenerator.getBanglaFullAddress(district) : locationGenerator.getFullAddress(district);
+    }
+
+    @Override
+    public String getBanglaStreetAddress() {
+        return locationGenerator.getBanglaStreetAddress();
+    }
+
+    @Override
+    public String getBanglaStreetAddress(String district) {
+        return locationGenerator.getBanglaStreetAddress(district);
+    }
+
+    @Override
+    public String getBanglaFullAddress() {
+        return locationGenerator.getBanglaFullAddress();
+    }
+
+    @Override
+    public String getBanglaFullAddress(String district) {
+        return locationGenerator.getBanglaFullAddress(district);
+    }
+
+    @Override
+    public String getEmail() {
+        return profileGenerator.getEmail();
+    }
+
+    @Override
+    public String getUsername() {
+        return profileGenerator.getUsername();
+    }
+
+    @Override
+    public String getFatherName() {
+        return isBanglaMode() ? profileGenerator.getBanglaFatherName() : profileGenerator.getFatherName();
+    }
+
+    @Override
+    public String getMotherName() {
+        return isBanglaMode() ? profileGenerator.getBanglaMotherName() : profileGenerator.getMotherName();
+    }
+
+    @Override
+    public String getGender() {
+        return isBanglaMode() ? profileGenerator.getBanglaGender() : profileGenerator.getGender();
+    }
+
+    @Override
+    public String getBloodGroup() {
+        return isBanglaMode() ? profileGenerator.getBanglaBloodGroup() : profileGenerator.getBloodGroup();
+    }
+
+    @Override
+    public String getDateOfBirth() {
+        return isBanglaMode() ? profileGenerator.getBanglaDateOfBirth() : profileGenerator.getDateOfBirth();
+    }
+
+    @Override
+    public String getMaritalStatus() {
+        return isBanglaMode() ? profileGenerator.getBanglaMaritalStatus() : profileGenerator.getMaritalStatus();
+    }
+
+    @Override
+    public String getReligion() {
+        return isBanglaMode() ? profileGenerator.getBanglaReligion() : profileGenerator.getReligion();
+    }
+
+    @Override
+    public String getNationality() {
+        return isBanglaMode() ? profileGenerator.getBanglaNationality() : profileGenerator.getNationality();
+    }
+
+    @Override
+    public String getOccupation() {
+        return isBanglaMode() ? profileGenerator.getBanglaOccupation() : profileGenerator.getOccupation();
+    }
+
+    @Override
+    public String getEducationLevel() {
+        return isBanglaMode() ? profileGenerator.getBanglaEducationLevel() : profileGenerator.getEducationLevel();
+    }
+
+    @Override
+    public String getCompanyName() {
+        return isBanglaMode() ? profileGenerator.getBanglaCompanyName() : profileGenerator.getCompanyName();
+    }
+
+    @Override
+    public String getBanglaFatherName() {
+        return profileGenerator.getBanglaFatherName();
+    }
+
+    @Override
+    public String getBanglaMotherName() {
+        return profileGenerator.getBanglaMotherName();
+    }
+
+    @Override
+    public String getBanglaGender() {
+        return profileGenerator.getBanglaGender();
+    }
+
+    @Override
+    public String getBanglaBloodGroup() {
+        return profileGenerator.getBanglaBloodGroup();
+    }
+
+    @Override
+    public String getBanglaDateOfBirth() {
+        return profileGenerator.getBanglaDateOfBirth();
+    }
+
+    @Override
+    public String getBanglaMaritalStatus() {
+        return profileGenerator.getBanglaMaritalStatus();
+    }
+
+    @Override
+    public String getBanglaReligion() {
+        return profileGenerator.getBanglaReligion();
+    }
+
+    @Override
+    public String getBanglaNationality() {
+        return profileGenerator.getBanglaNationality();
+    }
+
+    @Override
+    public String getBanglaOccupation() {
+        return profileGenerator.getBanglaOccupation();
+    }
+
+    @Override
+    public String getBanglaEducationLevel() {
+        return profileGenerator.getBanglaEducationLevel();
+    }
+
+    @Override
+    public String getBanglaCompanyName() {
+        return profileGenerator.getBanglaCompanyName();
+    }
+
+    @Override
+    public String getTinNumber() {
+        return identificationGenerator.getTinNumber();
+    }
+
+    @Override
+    public String getBanglaTinNumber() {
+        return identificationGenerator.getBanglaTinNumber();
+    }
+
+    @Override
+    public String getBankName() {
+        return isBanglaMode() ? financeGenerator.getBanglaBankName() : financeGenerator.getBankName();
+    }
+
+    @Override
+    public String getBanglaBankName() {
+        return financeGenerator.getBanglaBankName();
+    }
+
+    @Override
+    public String getBankAccountNumber() {
+        return financeGenerator.getBankAccountNumber();
+    }
+
+    @Override
+    public String getBanglaBankAccountNumber() {
+        return financeGenerator.getBanglaBankAccountNumber();
+    }
+
+    @Override
+    public String getMfsProvider() {
+        return isBanglaMode() ? financeGenerator.getBanglaMfsProvider() : financeGenerator.getMfsProvider();
+    }
+
+    @Override
+    public String getBanglaMfsProvider() {
+        return financeGenerator.getBanglaMfsProvider();
+    }
+
+    @Override
+    public String getTakaAmount() {
+        return isBanglaMode() ? financeGenerator.getBanglaTakaAmount() : financeGenerator.getTakaAmount();
+    }
+
+    @Override
+    public String getTakaAmount(int min, int max) {
+        return isBanglaMode() ? financeGenerator.getBanglaTakaAmount(min, max) : financeGenerator.getTakaAmount(min, max);
+    }
+
+    @Override
+    public String getBanglaTakaAmount() {
+        return financeGenerator.getBanglaTakaAmount();
+    }
+
+    @Override
+    public String getBanglaTakaAmount(int min, int max) {
+        return financeGenerator.getBanglaTakaAmount(min, max);
+    }
+
+    @Override
+    public String getVehicleNumber() {
+        return isBanglaMode() ? financeGenerator.getBanglaVehicleNumber() : financeGenerator.getVehicleNumber();
+    }
+
+    @Override
+    public String getBanglaVehicleNumber() {
+        return financeGenerator.getBanglaVehicleNumber();
+    }
+
+    @Override
+    public UserProfile getUserProfile() {
+        return buildUserProfile(isBanglaMode());
+    }
+
+    @Override
+    public UserProfile getBanglaUserProfile() {
+        return buildUserProfile(true);
+    }
+
+    private UserProfile buildUserProfile(boolean bangla) {
+        List<District> districts = LocationData.getAllDistricts();
+        District dist;
+        synchronized (random) {
+            dist = districts.get(random.nextInt(districts.size()));
+        }
+        String districtName = bangla ? dist.getBanglaName() : dist.getName();
+        String divisionName = bangla ? dist.getDivision().getBanglaName() : dist.getDivision().getDisplayName();
+        String city = bangla ? locationGenerator.getBanglaCity(dist.getName()) : locationGenerator.getCity(dist.getName());
+        String zip = postalCodeGenerator.getZipCode(dist.getName());
+        String postalCode = bangla ? BanglaNumerals.toBanglaDigits(zip) : zip;
+        String country = bangla ? LocationData.COUNTRY_BANGLA : LocationData.COUNTRY;
+        String street = bangla ? locationGenerator.getBanglaStreetAddress(dist.getName()) : locationGenerator.getStreetAddress(dist.getName());
+        String fullAddress = street + ", " + districtName + "-" + postalCode + ", " + country;
+
+        return new UserProfile(
+                bangla ? nameGenerator.getBanglaName() : nameGenerator.getName(),
+                bangla ? profileGenerator.getBanglaFatherName() : profileGenerator.getFatherName(),
+                bangla ? profileGenerator.getBanglaMotherName() : profileGenerator.getMotherName(),
+                bangla ? profileGenerator.getBanglaGender() : profileGenerator.getGender(),
+                bangla ? profileGenerator.getBanglaDateOfBirth() : profileGenerator.getDateOfBirth(),
+                bangla ? profileGenerator.getBanglaBloodGroup() : profileGenerator.getBloodGroup(),
+                bangla ? profileGenerator.getBanglaMaritalStatus() : profileGenerator.getMaritalStatus(),
+                bangla ? profileGenerator.getBanglaReligion() : profileGenerator.getReligion(),
+                bangla ? profileGenerator.getBanglaNationality() : profileGenerator.getNationality(),
+                bangla ? profileGenerator.getBanglaOccupation() : profileGenerator.getOccupation(),
+                bangla ? profileGenerator.getBanglaEducationLevel() : profileGenerator.getEducationLevel(),
+                bangla ? profileGenerator.getBanglaCompanyName() : profileGenerator.getCompanyName(),
+                profileGenerator.getEmail(),
+                profileGenerator.getUsername(),
+                bangla ? phoneGenerator.getBanglaMobileNumber() : phoneGenerator.getMobileNumber(),
+                street,
+                city,
+                districtName,
+                divisionName,
+                postalCode,
+                country,
+                fullAddress,
+                bangla ? identificationGenerator.getBanglaNationalIdNumber() : identificationGenerator.getNationalIdNumber(),
+                bangla ? identificationGenerator.getBanglaTinNumber() : identificationGenerator.getTinNumber()
+        );
     }
 }

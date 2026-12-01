@@ -34,6 +34,11 @@ public class BanglishGeneratorTest {
         assertEquals(gen1.getSmartCardNumber(), gen2.getSmartCardNumber());
         assertEquals(gen1.getPassportNumber(), gen2.getPassportNumber());
         assertEquals(gen1.getDrivingLicenseNumber(), gen2.getDrivingLicenseNumber());
+        assertEquals(gen1.getTinNumber(), gen2.getTinNumber());
+        assertEquals(gen1.getETinNumber(), gen2.getETinNumber());
+        assertEquals(gen1.getBinNumber(), gen2.getBinNumber());
+        assertEquals(gen1.getBusinessIdentificationNumber(), gen2.getBusinessIdentificationNumber());
+        assertEquals(gen1.getEBinNumber(), gen2.getEBinNumber());
     }
 
     @Test(description = "Facade methods produce expected non-null and formatted data")
@@ -101,8 +106,20 @@ public class BanglishGeneratorTest {
         assertEquals(banglish.getDrivingLincenceId().length(), 9);
         assertEquals(banglish.getDrivingLicenseId().length(), 9);
 
+        assertNotNull(banglish.getTinNumber());
+        assertEquals(banglish.getTinNumber().length(), 12);
+        assertTrue(banglish.getTinNumber().matches("^[1-9][0-9]{11}$"));
+        assertEquals(banglish.getETinNumber().length(), 12);
+
+        assertNotNull(banglish.getBinNumber());
+        assertEquals(banglish.getBinNumber().length(), 14);
+        assertTrue(banglish.getBinNumber().matches("^[1-9][0-9]{8}-[0-9]{4}$"));
+        assertEquals(banglish.getBusinessIdentificationNumber().length(), 14);
+        assertEquals(banglish.getEBinNumber().length(), 14);
+
         assertNotNull(banglish.getCitizenIdentification());
         assertNotNull(banglish.getIdentification());
         assertEquals(banglish.getCitizenIdentification().getNationalIdNumber().length(), 17);
+        assertEquals(banglish.getCitizenIdentification().getTinNumber().length(), 12);
     }
 }

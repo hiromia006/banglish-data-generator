@@ -15,7 +15,9 @@ import java.util.Random;
  *   <li><b>Birth Registration Number</b> (standardized: {@code birthRegistrationNumber}, legacy: {@code JonmnibondonNo}) — 17 digits</li>
  *   <li><b>Smart NID Card Number</b> (standardized: {@code smartCardNumber}, legacy: {@code smartCardNo}) — 10 digits</li>
  *   <li><b>Bangladesh Passport Number</b> (standardized: {@code passportNumber}, legacy: {@code passordNo}) — 9 characters (1 letter + 8 digits)</li>
- *   <li><b>BRTA Driving Licence Number</b> (standardized: {@code drivingLicenseNumber}, legacy: {@code driving lincenceId}) — 9 characters (2-letter circle code + 7 digits)</li>
+ *   <li><b>Driving Licence</b> (standardized: {@code drivingLicenseNumber}, legacy: {@code driving lincenceId}) — 9 characters (2-letter circle code + 7 digits)</li>
+ *   <li><b>e-TIN (Taxpayer Identification Number)</b> (standardized: {@code tinNumber}) — 12 digits (NBR certificate format)</li>
+ *   <li><b>BIN (Business Identification Number)</b> (standardized: {@code binNumber}) — 13-digit NBR VAT Business ID in {@code XXXXXXXXX-XXXX} format</li>
  * </ul>
  *
  * <p><strong>Safety Disclaimer:</strong> All generated identification numbers are purely synthetic mock data
@@ -66,18 +68,8 @@ public class IdentificationGenerator {
                 birthYear = 1950 + random.nextInt(57); // 1950 to 2006 (inclusive)
             }
             return birthYear + generateDigits(13);
-        } else if (length == 10) {
-            int firstDigit;
-            synchronized (random) {
-                firstDigit = 1 + random.nextInt(9);
-            }
-            return firstDigit + generateDigits(9);
-        } else if (length == 13) {
-            int firstDigit;
-            synchronized (random) {
-                firstDigit = 1 + random.nextInt(9);
-            }
-            return firstDigit + generateDigits(12);
+        } else if (length == 10 || length == 13) {
+            return generateNonZeroLeadingDigits(length);
         } else {
             throw new IllegalArgumentException("Unsupported National ID number length: " + length +
                     ". Supported lengths are 10, 13, or 17 digits.");
@@ -154,11 +146,7 @@ public class IdentificationGenerator {
      * @return 10-digit Smart NID card number string
      */
     public String getSmartCardNumber() {
-        int firstDigit;
-        synchronized (random) {
-            firstDigit = 1 + random.nextInt(9);
-        }
-        return firstDigit + generateDigits(9);
+        return generateNonZeroLeadingDigits(10);
     }
 
     /**
@@ -282,12 +270,77 @@ public class IdentificationGenerator {
     }
 
     // =========================================================================
-    // 6. Citizen Identification Record
+    // 6. Bangladesh e-TIN (Taxpayer Identification Number)
+    // =========================================================================
+
+    /**
+     * Generates a standard 12-digit Bangladesh Electronic Taxpayer Identification Number (e-TIN)
+     * conforming to National Board of Revenue (NBR) format.
+     * <p>
+     * Always consists of exactly 12 numeric digits starting with a non-zero digit (1–9),
+     * matching {@code ^[1-9][0-9]{11}$}.
+     *
+     * @return 12-digit e-TIN string
+     */
+    public String getTinNumber() {
+        return generateNonZeroLeadingDigits(12);
+    }
+
+    /**
+     * Alias for {@link #getTinNumber()}.
+     *
+     * @return 12-digit e-TIN string
+     */
+    public String getETinNumber() {
+        return getTinNumber();
+    }
+
+    // =========================================================================
+    // 7. Bangladesh BIN (Business Identification Number / NBR VAT Business ID)
+    // =========================================================================
+
+    /**
+     * Generates a standard Bangladesh Business Identification Number (BIN / e-BIN)
+     * issued for businesses by the National Board of Revenue (NBR) in {@code XXXXXXXXX-XXXX} format.
+     * <p>
+     * Consists of a 9-digit core business identifier starting with a non-zero digit (1–9),
+     * a hyphen, and a 4-digit suffix (14 characters total, matching {@code ^[1-9][0-9]{8}-[0-9]{4}$}).
+     *
+     * @return formatted Business Identification Number string (e.g., {@code 754455142-7678})
+     */
+    public String getBinNumber() {
+        return generateNonZeroLeadingDigits(9) + "-" + generateDigits(4);
+    }
+
+    /**
+     * Descriptive alias for {@link #getBinNumber()} (Business Identification Number).
+     *
+     * @return formatted Business Identification Number string ({@code XXXXXXXXX-XXXX})
+     */
+    public String getBusinessIdentificationNumber() {
+        return getBinNumber();
+    }
+
+    /**
+     * Alias for {@link #getBinNumber()}.
+     *
+     * @return formatted e-BIN string ({@code XXXXXXXXX-XXXX})
+     */
+    public String getEBinNumber() {
+        return getBinNumber();
+    }
+
+    // =========================================================================
+    // 8. Citizen Identification Record
     // =========================================================================
 
     /**
      * Generates a complete {@link CitizenIdentification} record containing all standardized
-     * identification and document numbers.
+     * citizen identification and document numbers, including e-TIN.
+     * <p>
+     * Note: Business Identification Number (BIN) is intentionally excluded from
+     * {@link CitizenIdentification} because BIN is a business/entity VAT identifier
+     * rather than a personal citizen document.
      *
      * @return a new CitizenIdentification record with standardized field values
      */
@@ -297,21 +350,35 @@ public class IdentificationGenerator {
                 getBirthRegistrationNumber(),
                 getSmartCardNumber(),
                 getPassportNumber(),
-                getDrivingLicenseNumber()
+                getDrivingLicenseNumber(),
+                getTinNumber()
         );
     }
 
     // =========================================================================
-    // Internal Helper
+    // Internal Helpers
     // =========================================================================
 
     private String generateDigits(int count) {
         StringBuilder sb = new StringBuilder(count);
         synchronized (random) {
-            for (int i = 0; i < count; i++) {
-                sb.append(random.nextInt(10));
-            }
+            appendDigits(sb, count);
         }
         return sb.toString();
+    }
+
+    private String generateNonZeroLeadingDigits(int length) {
+        StringBuilder sb = new StringBuilder(length);
+        synchronized (random) {
+            sb.append(1 + random.nextInt(9));
+            appendDigits(sb, length - 1);
+        }
+        return sb.toString();
+    }
+
+    private void appendDigits(StringBuilder sb, int count) {
+        for (int i = 0; i < count; i++) {
+            sb.append(random.nextInt(10));
+        }
     }
 }

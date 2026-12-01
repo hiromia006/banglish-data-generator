@@ -17,7 +17,7 @@ Built specifically for QA automation engineers, software developers, API test pa
 - **Mobile Number Generation**: Generates 11-digit local (`01XXXXXXXXX`) and international (`+8801XXXXXXXXX`) phone numbers with validated operator prefixes (`013`, `014`, `015`, `016`, `017`, `018`, `019`).
 - **Verified Postal Codes**: Four-digit postal codes verified from official Bangladesh Post Office records across all 64 districts.
 - **Administrative Location Data**: Complete coverage of all 8 divisions, 64 districts, and major cities/localities with hierarchical filtering.
-- **Citizen Identification & Documents**: Standardized generators for National ID (NID, 17/13/10 digits), Birth Registration (17 digits), Smart NID Card (10 digits), Bangladesh Passport (9 chars), and BRTA Driving Licence (9 chars).
+- **Citizen & Business Identification Documents**: Standardized generators for National ID (NID, 17/13/10 digits), Birth Registration (17 digits), Smart NID Card (10 digits), Bangladesh Passport (9 chars), BRTA Driving Licence (9 chars), NBR e-TIN (12 digits), and NBR Business Identification Number / BIN (`XXXXXXXXX-XXXX`).
 - **Zero Runtime Dependencies**: Ultra-lightweight footprint with zero external runtime dependencies.
 - **Thread-Safe & Deterministic**: Safe for concurrent test execution and supports configurable seeds for reproducible test runs.
 - **Dual Build Support**: Fully configured for both Gradle and Maven.
@@ -93,6 +93,8 @@ public class QuickStart {
         String smartCard = banglish.getSmartCardNumber();        // e.g. "1928374650" (10 digits)
         String passport = banglish.getPassportNumber();          // e.g. "A01234567" (9 characters)
         String drivingLicence = banglish.getDrivingLicenseNumber(); // e.g. "DK1234567" (9 characters)
+        String tin = banglish.getTinNumber();                    // e.g. "482910374651" (12 digits)
+        String bin = banglish.getBinNumber();                    // e.g. "754455142-7678" (Business ID)
     }
 }
 ```
@@ -201,6 +203,8 @@ Generates standardized and authentic synthetic identification numbers and offici
 | `smartCardNo` | `smartCardNumber` | Smart NID Card Number | 10 digits (first digit 1–9, followed by 9 digits) |
 | `passordNo` | `passportNumber` | Bangladesh Passport Number | 9 characters (1 uppercase series letter + 8 digits) |
 | `driving lincenceId` | `drivingLicenseNumber` | BRTA Driving Licence Number | 9 characters (2-letter circle code + 7 digits) |
+| `eTIN` / `tinNo` | `tinNumber` | Bangladesh e-TIN (NBR) | 12 digits (`^[1-9][0-9]{11}$`) |
+| `eBIN` / `binNo` | `binNumber` | Bangladesh Business Identification Number (NBR VAT Business ID) | 14 characters (`XXXXXXXXX-XXXX`, matching `^[1-9][0-9]{8}-[0-9]{4}$`) |
 
 ```java
 Banglish banglish = BanglishGenerator.getInstance();
@@ -229,13 +233,23 @@ String licence = banglish.getDrivingLicenseNumber(); // e.g. "DK1234567" (9 char
 String dhakaLicence = banglish.getDrivingLicenseNumber("DK"); // Dhaka circle
 String dlAlias = banglish.getDrivingLincenceId();    // alias for getDrivingLicenseNumber()
 
-// 6. CitizenIdentification POJO
+// 6. Bangladesh e-TIN (Taxpayer Identification Number)
+String tin = banglish.getTinNumber();                // e.g. "482910374651" (12 digits)
+String etinAlias = banglish.getETinNumber();         // alias for getTinNumber()
+
+// 7. Bangladesh BIN (Business Identification Number / NBR VAT Business ID)
+String bin = banglish.getBinNumber();                // e.g. "754455142-7678" (XXXXXXXXX-XXXX)
+String businessId = banglish.getBusinessIdentificationNumber(); // alias for getBinNumber()
+String ebinAlias = banglish.getEBinNumber();         // alias for getBinNumber()
+
+// 8. CitizenIdentification POJO (personal citizen documents; BIN is a Business ID so excluded)
 CitizenIdentification citizen = banglish.getCitizenIdentification();
 System.out.println(citizen.getNationalIdNumber());
 System.out.println(citizen.getBirthRegistrationNumber());
 System.out.println(citizen.getSmartCardNumber());
 System.out.println(citizen.getPassportNumber());
 System.out.println(citizen.getDrivingLicenseNumber());
+System.out.println(citizen.getTinNumber());
 ```
 
 ---
@@ -348,6 +362,8 @@ Birth Reg No:    20015711267684637
 Smart Card No:   2404229740
 Passport No:     A59382716
 Driving Licence: DK0368352
+e-TIN (12d):     482910374651
+BIN:             754455142-7678
 ```
 
 ---

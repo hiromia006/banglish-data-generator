@@ -9,7 +9,7 @@ description: Build, test, document, run, and maintain a reusable Java library th
 
 **Project Name:** `banglish-data-generator` (Display: **Banglish Data Generator**)  
 **Root Folder:** `banglish-data-generator/`  
-**Current Implementation Status:** Complete & Verified (v1.0.0, 114/114 Tests Passing)
+**Current Implementation Status:** Complete & Verified (v1.0.0, 121/121 Tests Passing)
 
 ## Purpose
 
@@ -146,6 +146,8 @@ Generates authentic, standardized Bangladesh citizen identification numbers and 
 | `smartCardNo` | `smartCardNumber` | Smart NID Card Number | 10 digits (first digit 1–9, followed by 9 digits) |
 | `passordNo` | `passportNumber` | Bangladesh Passport Number | 9 characters (1 uppercase series letter like `A`, `B`, `E`, `P` + 8 digits) |
 | `driving lincenceId` | `drivingLicenseNumber` | BRTA Driving Licence Number | 9 characters (2-letter BRTA circle code like `DK`, `CT`, `SY` + 7 digits) |
+| `eTIN` / `tinNo` | `tinNumber` | Bangladesh e-TIN (NBR) | 12 digits (`^[1-9][0-9]{11}$`) |
+| `eBIN` / `binNo` | `binNumber` | Bangladesh Business Identification Number (NBR VAT Business ID) | 14 characters (`XXXXXXXXX-XXXX`, matching `^[1-9][0-9]{8}-[0-9]{4}$`) |
 
 Implements in `IdentificationGenerator.java`:
 
@@ -162,7 +164,9 @@ Implements in `IdentificationGenerator.java`:
 - `getDrivingLicenseNumber()` : Returns 9-character BRTA licence number (`^[A-Z]{2}[0-9]{7}$`).
 - `getDrivingLicenseNumber(String circleCode)` : Returns 9-character licence for specific 2-letter BRTA circle code (e.g. "DK" for Dhaka, "CT" for Chattogram).
 - `getDrivingLincenceId()` / `getDrivingLicenseId()` : Backward-compatible aliases for `getDrivingLicenseNumber()`.
-- `getCitizenIdentification()` / `getIdentification()` : Returns a complete `CitizenIdentification` POJO populated with all 5 standardized fields.
+- `getTinNumber()` / `getETinNumber()` : Returns 12-digit NBR e-TIN (`^[1-9][0-9]{11}$`).
+- `getBinNumber()` / `getBusinessIdentificationNumber()` / `getEBinNumber()` : Returns 14-character NBR VAT Business Identification Number in `XXXXXXXXX-XXXX` format (`^[1-9][0-9]{8}-[0-9]{4}$`).
+- `getCitizenIdentification()` / `getIdentification()` : Returns a complete `CitizenIdentification` POJO populated with all 6 standardized citizen fields (including e-TIN; BIN is treated as a Business ID and kept separate).
 
 #### Model Representation (`com.banglish.data.generator.model.CitizenIdentification`)
 
@@ -172,6 +176,7 @@ A strongly-typed, immutable record holding all standardized citizen identificati
 - `getSmartCardNumber()` (alias: `getSmartCardNo()`)
 - `getPassportNumber()` (alias: `getPassordNo()`)
 - `getDrivingLicenseNumber()` (alias: `getDrivingLincenceId()`)
+- `getTinNumber()` (alias: `getETinNumber()`)
 
 ## Architecture and File Structure
 
@@ -288,7 +293,7 @@ Both build systems are fully configured and verified independently:
   mvn clean test package
   ```
 
-Test suite status: **114 tests executed, 0 failures, 0 errors, 0 skipped**.
+Test suite status: **121 tests executed, 0 failures, 0 errors, 0 skipped**.
 
 ### Local Publishing
 

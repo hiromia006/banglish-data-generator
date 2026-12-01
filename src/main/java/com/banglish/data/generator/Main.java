@@ -75,6 +75,8 @@ public class Main {
         System.out.println("Passport No (9ch)  : " + banglish.getPassportNumber() + " (field: passportNumber / passordNo)");
         System.out.println("Driving Licence    : " + banglish.getDrivingLicenseNumber() + " (field: drivingLicenseNumber / driving lincenceId)");
         System.out.println("Dhaka Licence (DK) : " + banglish.getDrivingLicenseNumber("DK"));
+        System.out.println("e-TIN (12 digits)  : " + banglish.getTinNumber() + " (field: tinNumber)");
+        System.out.println("BIN (Business ID)  : " + banglish.getBinNumber() + " (field: binNumber / Business ID)");
         System.out.println("Citizen POJO       : " + banglish.getCitizenIdentification());
         System.out.println();
 
@@ -88,9 +90,15 @@ public class Main {
         System.out.println("Run B Mobile       : " + seedB.getMobileNumber());
         System.out.println("Run A NID (17d)    : " + seedA.getNationalIdNumber());
         System.out.println("Run B NID (17d)    : " + seedB.getNationalIdNumber());
+        System.out.println("Run A e-TIN (12d)  : " + seedA.getTinNumber());
+        System.out.println("Run B e-TIN (12d)  : " + seedB.getTinNumber());
+        System.out.println("Run A BIN          : " + seedA.getBinNumber());
+        System.out.println("Run B BIN          : " + seedB.getBinNumber());
         System.out.println("Identical Outputs  : " + (seedA.getSentence().equals(seedB.getSentence())
                 && seedA.getMobileNumber().equals(seedB.getMobileNumber())
-                && seedA.getNationalIdNumber().equals(seedB.getNationalIdNumber()) ? "YES (Verified)" : "NO"));
+                && seedA.getNationalIdNumber().equals(seedB.getNationalIdNumber())
+                && seedA.getTinNumber().equals(seedB.getTinNumber())
+                && seedA.getBinNumber().equals(seedB.getBinNumber()) ? "YES (Verified)" : "NO"));
 
         System.out.println("\n================================================================================");
         System.out.println("            ALL BANGLISH GENERATORS EXECUTED SUCCESSFULLY!                      ");

@@ -58,6 +58,14 @@ public class ThreadSafetyTest {
                     String dl = banglish.getDrivingLicenseNumber();
                     assertEquals(dl.length(), 9);
 
+                    String tin = banglish.getTinNumber();
+                    assertEquals(tin.length(), 12);
+                    assertTrue(tin.matches("^[1-9][0-9]{11}$"));
+
+                    String bin = banglish.getBinNumber();
+                    assertEquals(bin.length(), 14);
+                    assertTrue(bin.matches("^[1-9][0-9]{8}-[0-9]{4}$"));
+
                     assertNotNull(banglish.getCitizenIdentification());
                 }
                 return null;

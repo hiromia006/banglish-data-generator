@@ -263,10 +263,59 @@ public class IdentificationGeneratorTest {
     }
 
     // =========================================================================
-    // 6. CitizenIdentification Model POJO
+    // 6. Bangladesh e-TIN (Taxpayer Identification Number)
     // =========================================================================
 
-    @Test(description = "CitizenIdentification record contains all standardized fields and aliases")
+    @Test(description = "e-TIN number is strictly 12 numeric digits starting with 1-9")
+    public void testTinNumber() {
+        for (int i = 0; i < 100; i++) {
+            String tin = generator.getTinNumber();
+            assertNotNull(tin);
+            assertEquals(tin.length(), 12, "e-TIN must be exactly 12 digits: " + tin);
+            assertTrue(tin.matches("^[1-9][0-9]{11}$"),
+                    "e-TIN must start with 1-9 followed by 11 digits: " + tin);
+        }
+    }
+
+    @Test(description = "getETinNumber alias works identically to getTinNumber")
+    public void testETinNumberAlias() {
+        IdentificationGenerator genA = new IdentificationGenerator(new Random(600L));
+        IdentificationGenerator genB = new IdentificationGenerator(new Random(600L));
+
+        assertEquals(genA.getETinNumber(), genB.getTinNumber());
+    }
+
+    // =========================================================================
+    // 7. Bangladesh BIN (Business Identification Number / NBR VAT Business ID)
+    // =========================================================================
+
+    @Test(description = "BIN number matches official NBR XXXXXXXXX-XXXX format (14 characters)")
+    public void testBinNumber() {
+        for (int i = 0; i < 100; i++) {
+            String bin = generator.getBinNumber();
+            assertNotNull(bin);
+            assertEquals(bin.length(), 14, "BIN must be exactly 14 characters (XXXXXXXXX-XXXX): " + bin);
+            assertTrue(bin.matches("^[1-9][0-9]{8}-[0-9]{4}$"),
+                    "BIN must match ^[1-9][0-9]{8}-[0-9]{4}$: " + bin);
+        }
+    }
+
+    @Test(description = "BIN aliases work identically to getBinNumber")
+    public void testBinNumberAliases() {
+        IdentificationGenerator genA = new IdentificationGenerator(new Random(800L));
+        IdentificationGenerator genB = new IdentificationGenerator(new Random(800L));
+        IdentificationGenerator genC = new IdentificationGenerator(new Random(800L));
+
+        String expected = genB.getBinNumber();
+        assertEquals(genA.getBusinessIdentificationNumber(), expected);
+        assertEquals(genC.getEBinNumber(), expected);
+    }
+
+    // =========================================================================
+    // 8. CitizenIdentification Model POJO
+    // =========================================================================
+
+    @Test(description = "CitizenIdentification record contains all standardized fields including e-TIN and aliases")
     public void testCitizenIdentificationRecord() {
         CitizenIdentification id = generator.getCitizenIdentification();
         assertNotNull(id);
@@ -287,12 +336,17 @@ public class IdentificationGeneratorTest {
         assertNotNull(id.getDrivingLicenseNumber());
         assertEquals(id.getDrivingLicenseNumber().length(), 9);
 
+        assertNotNull(id.getTinNumber());
+        assertEquals(id.getTinNumber().length(), 12);
+        assertTrue(id.getTinNumber().matches("^[1-9][0-9]{11}$"));
+
         // Aliases
         assertEquals(id.getNationalVoterNo(), id.getNationalIdNumber());
         assertEquals(id.getJonmnibondonNo(), id.getBirthRegistrationNumber());
         assertEquals(id.getSmartCardNo(), id.getSmartCardNumber());
         assertEquals(id.getPassordNo(), id.getPassportNumber());
         assertEquals(id.getDrivingLincenceId(), id.getDrivingLicenseNumber());
+        assertEquals(id.getETinNumber(), id.getTinNumber());
 
         // toString & equals/hashCode
         String str = id.toString();
@@ -301,21 +355,52 @@ public class IdentificationGeneratorTest {
         assertTrue(str.contains("smartCardNumber"));
         assertTrue(str.contains("passportNumber"));
         assertTrue(str.contains("drivingLicenseNumber"));
+        assertTrue(str.contains("tinNumber"));
 
         CitizenIdentification identical = new CitizenIdentification(
                 id.getNationalIdNumber(),
                 id.getBirthRegistrationNumber(),
                 id.getSmartCardNumber(),
                 id.getPassportNumber(),
-                id.getDrivingLicenseNumber()
+                id.getDrivingLicenseNumber(),
+                id.getTinNumber()
         );
         assertEquals(id, identical);
         assertEquals(id.hashCode(), identical.hashCode());
+    }
+
+    @Test(description = "5-argument CitizenIdentification constructor remains backward-compatible")
+    public void testCitizenIdentificationBackwardCompatibleConstructor() {
+        CitizenIdentification legacy = new CitizenIdentification(
+                "19901234567890123",
+                "19902601011234567",
+                "1928374650",
+                "A01234567",
+                "DK1234567"
+        );
+        assertNull(legacy.getTinNumber());
+        assertNull(legacy.getETinNumber());
+
+        CitizenIdentification withTin = new CitizenIdentification(
+                "19901234567890123",
+                "19902601011234567",
+                "1928374650",
+                "A01234567",
+                "DK1234567",
+                "482910374651"
+        );
+        assertNotEquals(legacy, withTin);
     }
 
     @Test(expectedExceptions = NullPointerException.class,
             description = "Null nationalIdNumber throws NullPointerException")
     public void testCitizenIdentificationNullValidation() {
         new CitizenIdentification(null, "1", "2", "3", "4");
+    }
+
+    @Test(expectedExceptions = NullPointerException.class,
+            description = "Null tinNumber in 6-arg constructor throws NullPointerException")
+    public void testCitizenIdentificationNullTinValidation() {
+        new CitizenIdentification("1", "2", "3", "4", "5", null);
     }
 }

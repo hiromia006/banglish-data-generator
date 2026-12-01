@@ -385,6 +385,44 @@ public interface Banglish {
     String getDrivingLicenseId();
 
     /**
+     * Generates a standard 12-digit Bangladesh Electronic Taxpayer Identification Number (e-TIN)
+     * conforming to the National Board of Revenue (NBR) format ({@code ^[1-9][0-9]{11}$}).
+     *
+     * @return 12-digit e-TIN string
+     */
+    String getTinNumber();
+
+    /**
+     * Alias for {@link #getTinNumber()}.
+     *
+     * @return 12-digit e-TIN string
+     */
+    String getETinNumber();
+
+    /**
+     * Generates a standard Bangladesh Business Identification Number (BIN / e-BIN)
+     * issued for businesses by the National Board of Revenue (NBR) in {@code XXXXXXXXX-XXXX} format
+     * (14 characters total, matching {@code ^[1-9][0-9]{8}-[0-9]{4}$}).
+     *
+     * @return formatted Business Identification Number string (e.g., {@code 754455142-7678})
+     */
+    String getBinNumber();
+
+    /**
+     * Descriptive alias for {@link #getBinNumber()} (Business Identification Number).
+     *
+     * @return formatted Business Identification Number string ({@code XXXXXXXXX-XXXX})
+     */
+    String getBusinessIdentificationNumber();
+
+    /**
+     * Alias for {@link #getBinNumber()}.
+     *
+     * @return formatted e-BIN string ({@code XXXXXXXXX-XXXX})
+     */
+    String getEBinNumber();
+
+    /**
      * Generates a complete {@link CitizenIdentification} record with all standardized
      * identification and document numbers.
      *

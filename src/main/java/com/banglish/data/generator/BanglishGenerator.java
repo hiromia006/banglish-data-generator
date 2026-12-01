@@ -322,6 +322,31 @@ public class BanglishGenerator implements Banglish {
     }
 
     @Override
+    public String getTinNumber() {
+        return identificationGenerator.getTinNumber();
+    }
+
+    @Override
+    public String getETinNumber() {
+        return identificationGenerator.getETinNumber();
+    }
+
+    @Override
+    public String getBinNumber() {
+        return identificationGenerator.getBinNumber();
+    }
+
+    @Override
+    public String getBusinessIdentificationNumber() {
+        return identificationGenerator.getBusinessIdentificationNumber();
+    }
+
+    @Override
+    public String getEBinNumber() {
+        return identificationGenerator.getEBinNumber();
+    }
+
+    @Override
     public CitizenIdentification getCitizenIdentification() {
         return identificationGenerator.getCitizenIdentification();
     }

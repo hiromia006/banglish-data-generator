@@ -1,14 +1,17 @@
 package com.banglish.data.generator;
 
 import com.banglish.data.generator.model.CitizenIdentification;
+import com.banglish.data.generator.model.Language;
+import com.banglish.data.generator.model.UserProfile;
 
 import java.util.List;
 
 /**
  * Public contract for the Banglish Data Generator library.
  * <p>
- * Provides synthetic Banglish text (Roman characters phonetically representing spoken Bengali)
- * and verified Bangladesh-specific test data (names, mobile phone numbers, postal codes, and locations)
+ * Provides synthetic Banglish text (Roman characters phonetically representing spoken Bengali),
+ * direct Bengali Unicode script (বাংলা), and verified Bangladesh-specific test data
+ * (names, mobile phone numbers, postal codes, locations, and citizen identification numbers)
  * for software quality assurance, database seeding, automated testing, and development.
  *
  * <p><strong>Disclaimer:</strong> All generated text, names, and contact details are purely synthetic
@@ -18,54 +21,89 @@ import java.util.List;
 public interface Banglish {
 
     // =========================================================================
-    // 1. Banglish Text Generation
+    // 0. Language / Script Mode
     // =========================================================================
 
     /**
-     * Generates a single random Banglish word.
+     * Returns the active output language mode ({@link Language#BANGLISH} or {@link Language#BANGLA}).
      *
-     * @return a Banglish word in lower case
+     * @return the configured language mode
+     */
+    Language getLanguage();
+
+    /**
+     * Returns a {@link Banglish} view configured for Romanized Banglish / English ({@link Language#BANGLISH})
+     * sharing the underlying random source.
+     *
+     * @return a Banglish-mode generator view
+     */
+    Banglish banglish();
+
+    /**
+     * Returns a {@link Banglish} view configured for direct Bengali Unicode script ({@link Language#BANGLA})
+     * sharing the underlying random source.
+     *
+     * @return a Bangla-mode generator view
+     */
+    Banglish bangla();
+
+    /**
+     * Returns a {@link Banglish} view configured for the specified {@link Language} mode
+     * sharing the underlying random source.
+     *
+     * @param language target language mode
+     * @return generator view for the requested language
+     */
+    Banglish withLanguage(Language language);
+
+    // =========================================================================
+    // 1. Banglish Text Generation (or Bangla when Language == BANGLA)
+    // =========================================================================
+
+    /**
+     * Generates a single random word in the active language.
+     *
+     * @return a Banglish word (lower case) or Bangla word
      */
     String getWord();
 
     /**
-     * Generates a string containing between {@code min} and {@code max} Banglish words,
+     * Generates a string containing between {@code min} and {@code max} words,
      * separated by a single space.
      *
      * @param min minimum number of words (must be &ge; 0)
      * @param max maximum number of words (must be &ge; min)
-     * @return a space-separated string of Banglish words
+     * @return a space-separated string of words
      * @throws IllegalArgumentException if min &lt; 0 or max &lt; min
      */
     String getWords(int min, int max);
 
     /**
-     * Generates a single readable Banglish sentence starting with a capital letter
-     * and ending with proper punctuation (period or question mark).
+     * Generates a single readable sentence with proper punctuation.
      *
-     * @return a single Banglish sentence
+     * @return a single sentence
      */
     String getSentence();
 
     /**
-     * Generates between {@code min} and {@code max} Banglish sentences, separated by a single space.
+     * Generates between {@code min} and {@code max} sentences, separated by a single space.
      *
      * @param min minimum number of sentences (must be &ge; 0)
      * @param max maximum number of sentences (must be &ge; min)
-     * @return a space-separated string of Banglish sentences
+     * @return a space-separated string of sentences
      * @throws IllegalArgumentException if min &lt; 0 or max &lt; min
      */
     String getSentences(int min, int max);
 
     /**
-     * Generates a single paragraph consisting of multiple Banglish sentences.
+     * Generates a single paragraph consisting of multiple sentences.
      *
-     * @return a Banglish paragraph
+     * @return a paragraph
      */
     String getParagraph();
 
     /**
-     * Generates between {@code min} and {@code max} Banglish paragraphs, separated by double newlines.
+     * Generates between {@code min} and {@code max} paragraphs, separated by double newlines.
      *
      * @param min minimum number of paragraphs (must be &ge; 0)
      * @param max maximum number of paragraphs (must be &ge; min)
@@ -75,11 +113,11 @@ public interface Banglish {
     String getParagraphs(int min, int max);
 
     /**
-     * Generates a capitalized title consisting of between {@code min} and {@code max} words.
+     * Generates a title consisting of between {@code min} and {@code max} words.
      *
      * @param min minimum number of title words (must be &ge; 0)
      * @param max maximum number of title words (must be &ge; min)
-     * @return title-cased string of Banglish words
+     * @return title string
      * @throws IllegalArgumentException if min &lt; 0 or max &lt; min
      */
     String getTitle(int min, int max);
@@ -180,7 +218,7 @@ public interface Banglish {
     /**
      * Generates a valid 4-digit postal code for the specified Bangladesh district.
      *
-     * @param district the name of the district (case-insensitive, e.g., "Dhaka", "Chattogram", "Sylhet")
+     * @param district the name of the district in English or Bangla (e.g., "Dhaka", "ঢাকা")
      * @return a 4-digit postal code associated with the specified district
      * @throws IllegalArgumentException if the district is null, blank, or unrecognized
      */
@@ -200,28 +238,28 @@ public interface Banglish {
     /**
      * Generates a random administrative district name among all 64 districts in Bangladesh.
      *
-     * @return a district name (e.g., "Dhaka", "Bogura", "Khulna")
+     * @return a district name (e.g., "Dhaka", "Bogura", "Khulna" or in Bangla mode "ঢাকা")
      */
     String getDistrict();
 
     /**
      * Generates a random administrative division name among all 8 divisions in Bangladesh.
      *
-     * @return a division name (e.g., "Dhaka", "Chattogram", "Rajshahi", "Khulna", "Barishal", "Sylhet", "Rangpur", "Mymensingh")
+     * @return a division name
      */
     String getDivision();
 
     /**
-     * Returns the country name: "Bangladesh".
+     * Returns the country name ("Bangladesh" or "বাংলাদেশ" in Bangla mode).
      *
-     * @return "Bangladesh"
+     * @return country name
      */
     String getCountry();
 
     /**
      * Generates a random district belonging to the specified division.
      *
-     * @param division the name of the administrative division
+     * @param division the name of the administrative division in English or Bangla
      * @return a district in the specified division
      * @throws IllegalArgumentException if the division is unrecognized
      */
@@ -230,7 +268,7 @@ public interface Banglish {
     /**
      * Returns an unmodifiable list of all districts belonging to the specified division.
      *
-     * @param division the division name (e.g., "Dhaka", "Sylhet")
+     * @param division the division name in English or Bangla (e.g., "Dhaka", "সিলেট")
      * @return list of district names
      * @throws IllegalArgumentException if the division is unrecognized
      */
@@ -239,7 +277,7 @@ public interface Banglish {
     /**
      * Generates a random prominent city or locality belonging to the specified district.
      *
-     * @param district the district name
+     * @param district the district name in English or Bangla
      * @return a city or locality in that district
      * @throws IllegalArgumentException if the district is unrecognized
      */
@@ -248,7 +286,7 @@ public interface Banglish {
     /**
      * Returns an unmodifiable list of prominent cities or localities belonging to the specified district.
      *
-     * @param district the district name
+     * @param district the district name in English or Bangla
      * @return list of city names
      * @throws IllegalArgumentException if the district is unrecognized
      */
@@ -398,4 +436,315 @@ public interface Banglish {
      * @return citizen identification record
      */
     CitizenIdentification getIdentification();
+
+    // =========================================================================
+    // 7. Direct Bangla (বাংলা) Generation Methods
+    // =========================================================================
+
+    /**
+     * Generates a single random Bangla word in Bengali Unicode script.
+     *
+     * @return a Bangla word
+     */
+    String getBanglaWord();
+
+    /**
+     * Generates between {@code min} and {@code max} Bangla words separated by a single space.
+     *
+     * @param min minimum number of words (must be &ge; 0)
+     * @param max maximum number of words (must be &ge; min)
+     * @return space-separated Bangla words
+     */
+    String getBanglaWords(int min, int max);
+
+    /**
+     * Generates a single Bangla sentence ending with Bengali punctuation ({@code ।} or {@code ?}).
+     *
+     * @return a Bangla sentence
+     */
+    String getBanglaSentence();
+
+    /**
+     * Generates between {@code min} and {@code max} Bangla sentences separated by a single space.
+     *
+     * @param min minimum number of sentences (must be &ge; 0)
+     * @param max maximum number of sentences (must be &ge; min)
+     * @return space-separated Bangla sentences
+     */
+    String getBanglaSentences(int min, int max);
+
+    /**
+     * Generates a single paragraph consisting of 3 to 6 Bangla sentences.
+     *
+     * @return a Bangla paragraph
+     */
+    String getBanglaParagraph();
+
+    /**
+     * Generates between {@code min} and {@code max} Bangla paragraphs separated by double newlines.
+     *
+     * @param min minimum number of paragraphs (must be &ge; 0)
+     * @param max maximum number of paragraphs (must be &ge; min)
+     * @return Bangla paragraphs separated by {@code \n\n}
+     */
+    String getBanglaParagraphs(int min, int max);
+
+    /**
+     * Generates a Bangla title consisting of between {@code min} and {@code max} words.
+     *
+     * @param min minimum number of words (must be &ge; 0)
+     * @param max maximum number of words (must be &ge; min)
+     * @return Bangla title string
+     */
+    String getBanglaTitle(int min, int max);
+
+    /**
+     * Generates a full Bangladeshi name in Bengali script (either male or female).
+     *
+     * @return a Bangla full name
+     */
+    String getBanglaName();
+
+    /**
+     * Generates a random Bangladeshi first name in Bengali script (either male or female).
+     *
+     * @return a Bangla first name
+     */
+    String getBanglaFirstName();
+
+    /**
+     * Generates a random Bangladeshi family surname / last name in Bengali script.
+     *
+     * @return a Bangla last name
+     */
+    String getBanglaLastName();
+
+    /**
+     * Generates a full male Bangladeshi name in Bengali script.
+     *
+     * @return a Bangla male full name
+     */
+    String getBanglaMaleName();
+
+    /**
+     * Generates a full female Bangladeshi name in Bengali script.
+     *
+     * @return a Bangla female full name
+     */
+    String getBanglaFemaleName();
+
+    /**
+     * Generates an 11-digit Bangladeshi mobile number in Bengali Unicode digits (e.g. {@code ০১৭১২৩৪৫৬৭৮}).
+     *
+     * @return 11-digit Bangla mobile number string
+     */
+    String getBanglaMobileNumber();
+
+    /**
+     * Alias for {@link #getBanglaMobileNumber()}.
+     *
+     * @return 11-digit Bangla mobile number string
+     */
+    String getBanglaPhone();
+
+    /**
+     * Generates an international Bangladeshi mobile number in Bengali Unicode digits (e.g. {@code +৮৮০১৭১২৩৪৫৬৭৮}).
+     *
+     * @return international phone number with Bangla digits
+     */
+    String getBanglaPhoneWithCountryCode();
+
+    /**
+     * Generates an 11-digit Bangladeshi mobile number in Bengali Unicode digits for the given operator prefix.
+     *
+     * @param operatorPrefix 3-digit prefix in ASCII (e.g. {@code "017"}) or Bangla (e.g. {@code "০১৭"})
+     * @return 11-digit Bangla mobile number string
+     */
+    String getBanglaMobileNumber(String operatorPrefix);
+
+    /**
+     * Generates a verified 4-digit postal code in Bengali Unicode digits (e.g. {@code ১২০৫}).
+     *
+     * @return 4-digit Bangla postal code string
+     */
+    String getBanglaZipCode();
+
+    /**
+     * Alias for {@link #getBanglaZipCode()}.
+     *
+     * @return 4-digit Bangla postal code string
+     */
+    String getBanglaPostalCode();
+
+    /**
+     * Generates a verified 4-digit postal code in Bengali Unicode digits for the specified district.
+     *
+     * @param district district name in English or Bangla
+     * @return 4-digit Bangla postal code string
+     */
+    String getBanglaZipCode(String district);
+
+    /**
+     * Generates a random prominent city or locality name in Bangladesh in Bengali script.
+     *
+     * @return a Bangla city or locality name
+     */
+    String getBanglaCity();
+
+    /**
+     * Generates a random administrative district name in Bengali script among all 64 districts.
+     *
+     * @return a Bangla district name
+     */
+    String getBanglaDistrict();
+
+    /**
+     * Generates a random administrative division name in Bengali script among all 8 divisions.
+     *
+     * @return a Bangla division name
+     */
+    String getBanglaDivision();
+
+    /**
+     * Returns the country name in Bengali script: {@code "বাংলাদেশ"}.
+     *
+     * @return "বাংলাদেশ"
+     */
+    String getBanglaCountry();
+
+    /**
+     * Generates a random Bangla district name belonging to the specified division.
+     *
+     * @param division division name in English or Bangla
+     * @return a Bangla district name
+     */
+    String getBanglaDistrict(String division);
+
+    /**
+     * Returns an unmodifiable list of Bangla district names belonging to the specified division.
+     *
+     * @param division division name in English or Bangla
+     * @return list of Bangla district names
+     */
+    List<String> getBanglaDistrictsByDivision(String division);
+
+    /**
+     * Generates a random Bangla city or locality belonging to the specified district.
+     *
+     * @param district district name in English or Bangla
+     * @return a Bangla city or locality name
+     */
+    String getBanglaCity(String district);
+
+    /**
+     * Returns an unmodifiable list of Bangla cities or localities belonging to the specified district.
+     *
+     * @param district district name in English or Bangla
+     * @return list of Bangla city names
+     */
+    List<String> getBanglaCitiesByDistrict(String district);
+
+    /**
+     * Generates a standard 17-digit Bangladesh National ID (NID) number in Bengali Unicode digits.
+     *
+     * @return 17-digit Bangla NID string
+     */
+    String getBanglaNationalIdNumber();
+
+    /**
+     * Generates a Bangladesh National ID number in Bengali Unicode digits with length 10, 13, or 17.
+     *
+     * @param length digit length (10, 13, or 17)
+     * @return Bangla NID string
+     */
+    String getBanglaNationalIdNumber(int length);
+
+    /**
+     * Generates a standard 17-digit Bangladesh Birth Registration Number in Bengali Unicode digits.
+     *
+     * @return 17-digit Bangla BRN string
+     */
+    String getBanglaBirthRegistrationNumber();
+
+    /**
+     * Generates a standard 10-digit Smart NID Card Number in Bengali Unicode digits.
+     *
+     * @return 10-digit Bangla Smart NID string
+     */
+    String getBanglaSmartCardNumber();
+
+    // =========================================================================
+    // 8. Extended Form Input Fields (Banglish/English & Direct Bangla)
+    // =========================================================================
+
+    String getStreetAddress();
+    String getStreetAddress(String district);
+    String getFullAddress();
+    String getFullAddress(String district);
+    String getBanglaStreetAddress();
+    String getBanglaStreetAddress(String district);
+    String getBanglaFullAddress();
+    String getBanglaFullAddress(String district);
+
+    String getEmail();
+    String getUsername();
+    String getFatherName();
+    String getMotherName();
+    String getGender();
+    String getBloodGroup();
+    String getDateOfBirth();
+    String getMaritalStatus();
+    String getReligion();
+    String getNationality();
+    String getOccupation();
+    String getEducationLevel();
+    String getCompanyName();
+
+    String getBanglaFatherName();
+    String getBanglaMotherName();
+    String getBanglaGender();
+    String getBanglaBloodGroup();
+    String getBanglaDateOfBirth();
+    String getBanglaMaritalStatus();
+    String getBanglaReligion();
+    String getBanglaNationality();
+    String getBanglaOccupation();
+    String getBanglaEducationLevel();
+    String getBanglaCompanyName();
+
+    String getTinNumber();
+    String getBanglaTinNumber();
+    String getBankName();
+    String getBanglaBankName();
+    String getBankAccountNumber();
+    String getBanglaBankAccountNumber();
+    String getMfsProvider();
+    String getBanglaMfsProvider();
+    String getTakaAmount();
+    String getTakaAmount(int min, int max);
+    String getBanglaTakaAmount();
+    String getBanglaTakaAmount(int min, int max);
+    String getVehicleNumber();
+    String getBanglaVehicleNumber();
+
+    /**
+     * Generates a complete, internally consistent {@link UserProfile} in the active language mode.
+     *
+     * @return synthetic user profile record
+     */
+    UserProfile getUserProfile();
+
+    /**
+     * Generates a complete, internally consistent {@link UserProfile} in Romanized Banglish / English.
+     *
+     * @return synthetic Banglish/English user profile record
+     */
+    UserProfile getBanglishUserProfile();
+
+    /**
+     * Generates a complete, internally consistent {@link UserProfile} in Bengali Unicode script (বাংলা).
+     *
+     * @return synthetic Bangla user profile record
+     */
+    UserProfile getBanglaUserProfile();
 }

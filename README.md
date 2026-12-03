@@ -4,7 +4,7 @@
 [![License](https://img.shields.io/badge/License-Apache%202.0-green.svg)](LICENSE)
 [![Build Tool](https://img.shields.io/badge/Build-Gradle%20%7C%20Maven-orange.svg)](pom.xml)
 
-A lightweight, zero-dependency Java 17+ library designed for generating realistic **Banglish text** (Romanized conversational Bengali) and synthetic **Bangladesh-specific test data** (names, phone numbers, postal codes, and administrative locations).
+A lightweight, zero-dependency Java 17+ library designed for generating realistic **Banglish text** (Romanized conversational Bengali), **direct Bangla (বাংলা) Unicode text**, and synthetic **Bangladesh-specific test data** (names, phone numbers, postal codes, and administrative locations).
 
 Built specifically for QA automation engineers, software developers, API test payload generation, database seeders, and load testing frameworks.
 
@@ -13,6 +13,7 @@ Built specifically for QA automation engineers, software developers, API test pa
 ## Features
 
 - **Banglish Text Generation**: Produces natural-sounding Banglish words, sentences, titles, and paragraphs using Roman characters.
+- **Direct Bangla (বাংলা) Support**: Full Bengali Unicode script support for words, sentences (with dari `।`), titles, paragraphs, Bangladeshi names, all 8 divisions & 64 districts, cities, and Bengali-digit (`০-৯`) phone numbers, postal codes, and identification numbers via `BanglaGenerator`, `Language.BANGLA`, or `getBangla*` methods.
 - **Bangladeshi Names**: Generates authentic-style Bangladeshi male and female first names, last names, and full names from a curated dataset of 500 male first names, 500 female first names, and 500 surnames.
 - **Mobile Number Generation**: Generates 11-digit local (`01XXXXXXXXX`) and international (`+8801XXXXXXXXX`) phone numbers with validated operator prefixes (`013`, `014`, `015`, `016`, `017`, `018`, `019`).
 - **Verified Postal Codes**: Four-digit postal codes verified from official Bangladesh Post Office records across all 64 districts.
@@ -93,6 +94,14 @@ public class QuickStart {
         String smartCard = banglish.getSmartCardNumber();        // e.g. "1928374650" (10 digits)
         String passport = banglish.getPassportNumber();          // e.g. "A01234567" (9 characters)
         String drivingLicence = banglish.getDrivingLicenseNumber(); // e.g. "DK1234567" (9 characters)
+
+        // Direct Bangla (বাংলা) Support
+        Banglish bangla = BanglaGenerator.getInstance();          // or BanglishGenerator.getBanglaInstance()
+        String banglaSentence = bangla.getSentence();             // e.g. "আমি আজকে অফিসে যাব।"
+        String banglaName = bangla.getName();                     // e.g. "তানভীর আহমেদ"
+        String banglaDistrict = bangla.getDistrict();             // e.g. "ঢাকা"
+        String banglaPhone = bangla.getBanglaMobileNumber();      // e.g. "০১৭১২৩৪৫৬৭৮"
+        String banglaZip = banglish.getBanglaZipCode("ঢাকা");     // e.g. "১২০৫"
     }
 }
 ```
@@ -236,6 +245,74 @@ System.out.println(citizen.getBirthRegistrationNumber());
 System.out.println(citizen.getSmartCardNumber());
 System.out.println(citizen.getPassportNumber());
 System.out.println(citizen.getDrivingLicenseNumber());
+```
+
+### 7. Direct Bangla (বাংলা) Support
+
+Generate Bengali Unicode script (`U+0980`–`U+09FF`) directly in three ways:
+
+1. **Dedicated `BanglaGenerator` / `Language.BANGLA` mode** (polymorphic with `Banglish`):
+   ```java
+   Banglish bangla = BanglaGenerator.getInstance();
+   // or BanglishGenerator.getBanglaInstance();
+   // or BanglishGenerator.getInstance(Language.BANGLA, 42L);
+   // or banglish.bangla();
+
+   String sentence = bangla.getSentence();       // "আমি আজকে অফিসে যাব।"
+   String name = bangla.getName();               // "মিরাজ খিসা"
+   String division = bangla.getDivision();       // "সিলেট"
+   String district = bangla.getDistrict("ঢাকা"); // "গাজীপুর"
+   String country = bangla.getCountry();         // "বাংলাদেশ"
+   ```
+2. **Direct `getBangla*` methods on any `Banglish` instance**:
+   ```java
+   Banglish banglish = BanglishGenerator.getInstance();
+
+   String banglaWord = banglish.getBanglaWord();
+   String banglaSentence = banglish.getBanglaSentence();
+   String banglaName = banglish.getBanglaName();
+   String banglaCity = banglish.getBanglaCity("ঢাকা");
+   ```
+3. **Bangla Unicode numerals (`০-৯`) for phones, postal codes, and IDs**:
+   ```java
+   String mobile = banglish.getBanglaMobileNumber();            // "০১৭৭২৩৩১৫০৩"
+   String intl = banglish.getBanglaPhoneWithCountryCode();      // "+৮৮০১৬৩৫৭১৪০০৫"
+   String zip = banglish.getBanglaZipCode("ঢাকা");              // "১২০৫"
+   String nid = banglish.getBanglaNationalIdNumber();           // "১৯৫২১০০৪৮৮৫০৯৯৭১৪"
+   String brn = banglish.getBanglaBirthRegistrationNumber();    // 17 Bangla digits
+   String smartCard = banglish.getBanglaSmartCardNumber();      // 10 Bangla digits
+   ```
+
+Note: Division and district lookup methods (`getDistrict(division)`, `getDistrictsByDivision(division)`, `getCity(district)`, `getCitiesByDistrict(district)`, `getZipCode(district)`) accept both English and Bangla names (e.g. `"Dhaka"` or `"ঢাকা"`).
+
+### 8. Extended Form Input Fields (Banglish & Bangla)
+
+Ready-to-use generators for registration, KYC, e-commerce, banking, and transport form fields in both Banglish/English and Bangla:
+
+| Category | Banglish / English Methods | Direct Bangla Methods |
+|---|---|---|
+| **Digital Identity** | `getEmail()`, `getUsername()` | *(ASCII standard)* |
+| **Family & Personal** | `getFatherName()`, `getMotherName()`, `getGender()`, `getBloodGroup()`, `getDateOfBirth()`, `getMaritalStatus()`, `getReligion()`, `getNationality()` | `getBanglaFatherName()`, `getBanglaMotherName()`, `getBanglaGender()`, `getBanglaBloodGroup()`, `getBanglaDateOfBirth()`, `getBanglaMaritalStatus()`, `getBanglaReligion()`, `getBanglaNationality()` |
+| **Work & Education** | `getOccupation()`, `getEducationLevel()`, `getCompanyName()` | `getBanglaOccupation()`, `getBanglaEducationLevel()`, `getBanglaCompanyName()` |
+| **Street & Full Address** | `getStreetAddress()`, `getStreetAddress(district)`, `getFullAddress()`, `getFullAddress(district)` | `getBanglaStreetAddress()`, `getBanglaStreetAddress(district)`, `getBanglaFullAddress()`, `getBanglaFullAddress(district)` |
+| **Tax, Finance & Transport** | `getTinNumber()`, `getBankName()`, `getBankAccountNumber()`, `getMfsProvider()`, `getTakaAmount()`, `getTakaAmount(min, max)`, `getVehicleNumber()` | `getBanglaTinNumber()`, `getBanglaBankName()`, `getBanglaBankAccountNumber()`, `getBanglaMfsProvider()`, `getBanglaTakaAmount()`, `getBanglaTakaAmount(min, max)`, `getBanglaVehicleNumber()` |
+| **Composite Profile POJO** | `getUserProfile()`, `getBanglishUserProfile()` | `getBanglaUserProfile()` |
+
+```java
+Banglish banglish = BanglishGenerator.getInstance();
+Banglish bangla = BanglaGenerator.getInstance();
+
+// Banglish / English profile & address
+UserProfile profile = banglish.getUserProfile();
+String address = banglish.getFullAddress("Dhaka"); // e.g. "House 24, Road 7, Block B, Dhanmondi, Dhaka-1205, Bangladesh"
+String tin = banglish.getTinNumber();              // 12-digit e-TIN
+String mfs = banglish.getMfsProvider();            // e.g. "bKash", "Nagad"
+String vehicle = banglish.getVehicleNumber();      // e.g. "Dhaka Metro-Ga-14-3582"
+
+// Direct Bangla profile & form inputs
+UserProfile banglaProfile = bangla.getUserProfile();
+String banglaAddress = bangla.getFullAddress("ঢাকা"); // e.g. "বাড়ি ৪৮, রোড ৪, ব্লক জ, ধানমন্ডি, ঢাকা-১২০৫, বাংলাদেশ"
+String banglaAmount = bangla.getTakaAmount();         // e.g. "৳ ৮,০৩০"
 ```
 
 ---

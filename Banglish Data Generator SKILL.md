@@ -9,7 +9,7 @@ description: Build, test, document, run, and maintain a reusable Java library th
 
 **Project Name:** `banglish-data-generator` (Display: **Banglish Data Generator**)  
 **Root Folder:** `banglish-data-generator/`  
-**Current Implementation Status:** Complete & Verified (v1.0.0, 114/114 Tests Passing)
+**Current Implementation Status:** Complete & Verified (v1.0.0, 144/144 Tests Passing)
 
 ## Purpose
 
@@ -173,30 +173,66 @@ A strongly-typed, immutable record holding all standardized citizen identificati
 - `getPassportNumber()` (alias: `getPassordNo()`)
 - `getDrivingLicenseNumber()` (alias: `getDrivingLincenceId()`)
 
+### 7. Direct Bangla (বাংলা) support
+
+Generates authentic Bengali Unicode script (`U+0980`–`U+09FF`) directly across text, names, administrative locations, and Bengali-numeral (`০-৯`) phone/postal/ID outputs:
+
+- **Mode & Entry Points**:
+  - `BanglaGenerator.getInstance()` / `BanglaGenerator.getInstance(seed)`
+  - `BanglishGenerator.getBanglaInstance()` / `BanglishGenerator.getBanglaInstance(seed)`
+  - `BanglishGenerator.getInstance(Language.BANGLA)` / `BanglishGenerator.getInstance(Language.BANGLA, seed)`
+  - `banglish.bangla()` / `banglish.banglish()` / `banglish.withLanguage(Language)` / `banglish.getLanguage()`
+- **Direct `getBangla*` Methods on `Banglish`**:
+  - Text (`BanglaWords.java`, `TextGenerator.java`): `getBanglaWord()`, `getBanglaWords(min, max)`, `getBanglaSentence()` (ending in `।` or `?`), `getBanglaSentences(min, max)`, `getBanglaParagraph()`, `getBanglaParagraphs(min, max)`, `getBanglaTitle(min, max)`
+  - Names (`BanglaNames.java`, `NameGenerator.java`): `getBanglaName()`, `getBanglaFirstName()`, `getBanglaLastName()`, `getBanglaMaleName()`, `getBanglaFemaleName()`
+  - Locations (`Division.java`, `District.java`, `LocationData.java`, `LocationGenerator.java`): `getBanglaCountry()` (`"বাংলাদেশ"`), `getBanglaDivision()`, `getBanglaDistrict()`, `getBanglaCity()`, `getBanglaDistrict(division)`, `getBanglaDistrictsByDivision(division)`, `getBanglaCity(district)`, `getBanglaCitiesByDistrict(district)` — all lookups accept both English and Bangla names
+  - Bangla Numerals (`BanglaNumerals.java`, `PhoneGenerator.java`, `PostalCodeGenerator.java`, `IdentificationGenerator.java`): `getBanglaMobileNumber()`, `getBanglaMobileNumber(prefix)`, `getBanglaPhone()`, `getBanglaPhoneWithCountryCode()`, `getBanglaZipCode()`, `getBanglaPostalCode()`, `getBanglaZipCode(district)`, `getBanglaNationalIdNumber()`, `getBanglaNationalIdNumber(length)`, `getBanglaBirthRegistrationNumber()`, `getBanglaSmartCardNumber()`
+
+### 8. Extended Form Input Fields (Banglish & Bangla)
+
+Implemented across `ProfileGenerator.java`, `FinanceGenerator.java`, `LocationGenerator.java`, `IdentificationGenerator.java`, and `UserProfile.java`:
+
+- **Digital Identity**: `getEmail()`, `getUsername()`
+- **Family & Demographics**: `getFatherName()`, `getMotherName()`, `getGender()`, `getBloodGroup()`, `getDateOfBirth()`, `getMaritalStatus()`, `getReligion()`, `getNationality()` (and `getBangla*` counterparts, plus automatic `Language.BANGLA` switching)
+- **Work & Education**: `getOccupation()`, `getEducationLevel()`, `getCompanyName()` (and `getBangla*` counterparts)
+- **Street & Full Address**: `getStreetAddress()`, `getStreetAddress(district)`, `getFullAddress()`, `getFullAddress(district)` (and `getBangla*` counterparts)
+- **Tax, Finance & Transport**: `getTinNumber()` (12-digit e-TIN), `getBankName()`, `getBankAccountNumber()` (13 digits), `getMfsProvider()`, `getTakaAmount()`, `getTakaAmount(min, max)`, `getVehicleNumber()` (BRTA Metro format), plus `getBangla*` counterparts
+- **Composite Profile**: `getUserProfile()` / `getBanglishUserProfile()` / `getBanglaUserProfile()` returning an immutable `UserProfile` POJO with mutually consistent address/location fields.
+
 ## Architecture and File Structure
 
 ```text
 banglish-data-generator/
 ├── src/
 │   ├── main/java/com/banglish/data/generator/
-│   │   ├── Banglish.java                 # Public API interface
+│   │   ├── Banglish.java                 # Public API interface (Banglish + Bangla)
 │   │   ├── BanglishGenerator.java        # Main facade & thread-safe singleton
+│   │   ├── BanglaGenerator.java          # Convenience Bangla-mode entry point
 │   │   ├── Main.java                     # Executable demonstration entrypoint
-│   │   ├── TextGenerator.java            # Text & vocabulary generation
-│   │   ├── NameGenerator.java            # Bangladeshi names
-│   │   ├── PhoneGenerator.java           # Bangladesh phone & mobile
-│   │   ├── PostalCodeGenerator.java      # Verified 4-digit postal codes
-│   │   ├── LocationGenerator.java        # Divisions, districts, and cities
-│   │   ├── IdentificationGenerator.java  # Citizen identification & document numbers
+│   │   ├── TextGenerator.java            # Banglish & Bangla text generation
+│   │   ├── NameGenerator.java            # Bangladeshi names (English & Bangla)
+│   │   ├── PhoneGenerator.java           # Bangladesh phone & mobile (ASCII & Bangla digits)
+│   │   ├── PostalCodeGenerator.java      # Verified 4-digit postal codes (ASCII & Bangla digits)
+│   │   ├── LocationGenerator.java        # Divisions, districts, cities & addresses (English & Bangla)
+│   │   ├── IdentificationGenerator.java  # Citizen identification, e-TIN & document numbers
+│   │   ├── ProfileGenerator.java         # Personal, demographic, job & education fields
+│   │   ├── FinanceGenerator.java         # Banks, MFS, BDT amounts & BRTA vehicle numbers
 │   │   ├── model/
-│   │   │   ├── Division.java             # 8 administrative divisions enum
-│   │   │   ├── District.java             # District entity
-│   │   │   └── CitizenIdentification.java # Standardized citizen identification record
+│   │   │   ├── Language.java             # BANGLISH / BANGLA output mode enum
+│   │   │   ├── Division.java             # 8 administrative divisions enum (English & Bangla)
+│   │   │   ├── District.java             # District entity (English & Bangla)
+│   │   │   ├── CitizenIdentification.java # Standardized citizen identification record
+│   │   │   └── UserProfile.java          # Composite Bangladeshi user profile POJO
 │   │   └── data/
-│   │       ├── BanglishWords.java        # Vocabulary & templates
-│   │       ├── BangladeshiNames.java     # Names dataset
+│   │       ├── BanglishWords.java        # Banglish vocabulary & templates
+│   │       ├── BanglaWords.java          # Bangla vocabulary & sentence templates
+│   │       ├── BangladeshiNames.java     # Romanized names dataset
+│   │       ├── BanglaNames.java          # Bangla Unicode names dataset
+│   │       ├── BanglaNumerals.java       # ASCII <-> Bengali Unicode digit converter
+│   │       ├── ProfileData.java          # Demographics, jobs, education & companies
+│   │       ├── FinanceData.java          # BD banks, MFS providers & vehicle codes
 │   │       ├── PhonePrefixes.java        # Mobile operator prefixes
-│   │       ├── LocationData.java         # 64-district LGED/BPO dataset
+│   │       ├── LocationData.java         # 64-district LGED/BPO dataset (English & Bangla)
 │   │       └── IdentificationData.java   # BRTA circle codes & passport series
 │   └── test/java/com/banglish/data/generator/
 │       ├── BanglishGeneratorTest.java    # Integration & deterministic seeding
@@ -204,8 +240,10 @@ banglish-data-generator/
 │       ├── NameGeneratorTest.java        # Name patterns
 │       ├── PhoneGeneratorTest.java       # Mobile formatting & prefixes
 │       ├── PostalCodeGeneratorTest.java  # Verified postal codes & lookup
-│       ├── LocationGeneratorTest.java    # Division & district relations
-│       ├── IdentificationGeneratorTest.java # NID, BRN, Smart card, Passport, BRTA licence
+│       ├── LocationGeneratorTest.java    # Division, district & address relations
+│       ├── IdentificationGeneratorTest.java # NID, BRN, Smart card, Passport, BRTA licence, TIN
+│       ├── ProfileGeneratorTest.java     # Email, username, parents, demographics, work
+│       ├── FinanceGeneratorTest.java     # Bank, MFS, Taka amount & vehicle numbers
 │       └── ThreadSafetyTest.java         # Multi-threaded concurrent execution
 ├── build.gradle                          # Gradle build configuration
 ├── settings.gradle                       # Gradle project settings
@@ -288,7 +326,7 @@ Both build systems are fully configured and verified independently:
   mvn clean test package
   ```
 
-Test suite status: **114 tests executed, 0 failures, 0 errors, 0 skipped**.
+Test suite status: **144 tests executed, 0 failures, 0 errors, 0 skipped**.
 
 ### Local Publishing
 

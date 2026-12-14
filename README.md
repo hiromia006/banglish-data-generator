@@ -33,7 +33,8 @@ Add the dependency to your `build.gradle`:
 
 ```groovy
 dependencies {
-    implementation 'com.banglish.data.generator:banglish-data-generator:1.0.0'
+    // Source: https://mvnrepository.com/artifact/io.github.hiromia006/banglish-data-generator
+implementation("io.github.hiromia006:banglish-data-generator:1.0.0")
 }
 ```
 
@@ -42,8 +43,9 @@ dependencies {
 Add the dependency to your `pom.xml`:
 
 ```xml
+<!-- Source: https://mvnrepository.com/artifact/io.github.hiromia006/banglish-data-generator -->
 <dependency>
-    <groupId>com.banglish.data.generator</groupId>
+    <groupId>io.github.hiromia006</groupId>
     <artifactId>banglish-data-generator</artifactId>
     <version>1.0.0</version>
 </dependency>

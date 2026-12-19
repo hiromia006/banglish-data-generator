@@ -12,6 +12,7 @@ import java.util.Objects;
  *   <li>{@code smartCardNumber} — Smart NID Card Number (legacy alias: {@code smartCardNo})</li>
  *   <li>{@code passportNumber} — Bangladesh Passport Number (legacy alias: {@code passordNo})</li>
  *   <li>{@code drivingLicenseNumber} — BRTA Driving Licence Number (legacy alias: {@code driving lincenceId})</li>
+ *   <li>{@code tinNumber} — Bangladesh e-TIN (Taxpayer Identification Number, 12 digits)</li>
  * </ul>
  */
 public class CitizenIdentification {
@@ -21,9 +22,30 @@ public class CitizenIdentification {
     private final String smartCardNumber;
     private final String passportNumber;
     private final String drivingLicenseNumber;
+    private final String tinNumber;
 
     /**
-     * Constructs a new CitizenIdentification record with standardized field values.
+     * Constructs a new CitizenIdentification record with all standardized field values including e-TIN.
+     *
+     * @param nationalIdNumber        standardized National ID (NID) number (10, 13, or 17 digits)
+     * @param birthRegistrationNumber standardized 17-digit Birth Registration Number
+     * @param smartCardNumber         standardized 10-digit Smart NID Card Number
+     * @param passportNumber          standardized 9-character Bangladesh Passport Number
+     * @param drivingLicenseNumber    standardized BRTA Driving Licence Number
+     * @param tinNumber               standardized 12-digit NBR e-TIN Number
+     */
+    public CitizenIdentification(String nationalIdNumber,
+                                 String birthRegistrationNumber,
+                                 String smartCardNumber,
+                                 String passportNumber,
+                                 String drivingLicenseNumber,
+                                 String tinNumber) {
+        this(nationalIdNumber, birthRegistrationNumber, smartCardNumber,
+                passportNumber, drivingLicenseNumber, tinNumber, true);
+    }
+
+    /**
+     * Backward-compatible constructor without e-TIN ({@code tinNumber} defaults to {@code null}).
      *
      * @param nationalIdNumber        standardized National ID (NID) number (10, 13, or 17 digits)
      * @param birthRegistrationNumber standardized 17-digit Birth Registration Number
@@ -36,11 +58,23 @@ public class CitizenIdentification {
                                  String smartCardNumber,
                                  String passportNumber,
                                  String drivingLicenseNumber) {
+        this(nationalIdNumber, birthRegistrationNumber, smartCardNumber,
+                passportNumber, drivingLicenseNumber, null, false);
+    }
+
+    private CitizenIdentification(String nationalIdNumber,
+                                  String birthRegistrationNumber,
+                                  String smartCardNumber,
+                                  String passportNumber,
+                                  String drivingLicenseNumber,
+                                  String tinNumber,
+                                  boolean requireTin) {
         this.nationalIdNumber = Objects.requireNonNull(nationalIdNumber, "nationalIdNumber must not be null");
         this.birthRegistrationNumber = Objects.requireNonNull(birthRegistrationNumber, "birthRegistrationNumber must not be null");
         this.smartCardNumber = Objects.requireNonNull(smartCardNumber, "smartCardNumber must not be null");
         this.passportNumber = Objects.requireNonNull(passportNumber, "passportNumber must not be null");
         this.drivingLicenseNumber = Objects.requireNonNull(drivingLicenseNumber, "drivingLicenseNumber must not be null");
+        this.tinNumber = requireTin ? Objects.requireNonNull(tinNumber, "tinNumber must not be null") : null;
     }
 
     // =========================================================================
@@ -92,6 +126,16 @@ public class CitizenIdentification {
         return drivingLicenseNumber;
     }
 
+    /**
+     * Returns the standardized 12-digit Bangladesh e-TIN Number, or {@code null}
+     * if constructed via the 5-argument backward-compatible constructor.
+     *
+     * @return 12-digit e-TIN number, or {@code null}
+     */
+    public String getTinNumber() {
+        return tinNumber;
+    }
+
     // =========================================================================
     // Backward Compatibility / Legacy Aliases
     // =========================================================================
@@ -141,6 +185,15 @@ public class CitizenIdentification {
         return drivingLicenseNumber;
     }
 
+    /**
+     * Alias for {@link #getTinNumber()}.
+     *
+     * @return 12-digit e-TIN number, or {@code null}
+     */
+    public String getETinNumber() {
+        return tinNumber;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -149,12 +202,13 @@ public class CitizenIdentification {
                 Objects.equals(birthRegistrationNumber, that.birthRegistrationNumber) &&
                 Objects.equals(smartCardNumber, that.smartCardNumber) &&
                 Objects.equals(passportNumber, that.passportNumber) &&
-                Objects.equals(drivingLicenseNumber, that.drivingLicenseNumber);
+                Objects.equals(drivingLicenseNumber, that.drivingLicenseNumber) &&
+                Objects.equals(tinNumber, that.tinNumber);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(nationalIdNumber, birthRegistrationNumber, smartCardNumber, passportNumber, drivingLicenseNumber);
+        return Objects.hash(nationalIdNumber, birthRegistrationNumber, smartCardNumber, passportNumber, drivingLicenseNumber, tinNumber);
     }
 
     @Override
@@ -165,6 +219,7 @@ public class CitizenIdentification {
                 ", smartCardNumber='" + smartCardNumber + '\'' +
                 ", passportNumber='" + passportNumber + '\'' +
                 ", drivingLicenseNumber='" + drivingLicenseNumber + '\'' +
+                ", tinNumber='" + tinNumber + '\'' +
                 '}';
     }
 }

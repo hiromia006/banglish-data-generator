@@ -67,6 +67,15 @@ public class ThreadSafetyTest {
                     assertTrue(bin.matches("^[1-9][0-9]{8}-[0-9]{4}$"));
 
                     assertNotNull(banglish.getCitizenIdentification());
+
+                    assertNotNull(banglish.getBanglaSentence());
+                    assertNotNull(banglish.getBanglaName());
+                    assertNotNull(banglish.getBanglaDistrict());
+                    assertEquals(banglish.getBanglaMobileNumber().length(), 11);
+                    assertEquals(banglish.getBanglaZipCode().length(), 4);
+
+                    assertNotNull(banglish.getUserProfile());
+                    assertNotNull(banglish.getBanglaUserProfile());
                 }
                 return null;
             }));

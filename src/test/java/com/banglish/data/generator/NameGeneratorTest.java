@@ -1,5 +1,6 @@
 package com.banglish.data.generator;
 
+import com.banglish.data.generator.data.BanglaNames;
 import com.banglish.data.generator.data.BangladeshiNames;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
@@ -97,5 +98,66 @@ public class NameGeneratorTest {
             assertFalse(name.isBlank());
             assertTrue(Character.isUpperCase(name.charAt(0)));
         }
+    }
+
+    // =========================================================================
+    // Direct Bangla (বাংলা) Name Tests
+    // =========================================================================
+
+    @Test(description = "getBanglaFirstName, getBanglaLastName, getBanglaMaleName, getBanglaFemaleName, getBanglaName return valid Bangla names")
+    public void testBanglaNames() {
+        for (int i = 0; i < 50; i++) {
+            String first = generator.getBanglaFirstName();
+            assertTrue(BanglaNames.MALE_FIRST_NAMES.contains(first)
+                    || BanglaNames.FEMALE_FIRST_NAMES.contains(first));
+
+            String last = generator.getBanglaLastName();
+            assertTrue(BanglaNames.LAST_NAMES.contains(last));
+
+            String male = generator.getBanglaMaleName();
+            String[] maleParts = male.split(" ");
+            assertEquals(maleParts.length, 2);
+            assertTrue(BanglaNames.MALE_FIRST_NAMES.contains(maleParts[0]));
+            assertTrue(BanglaNames.LAST_NAMES.contains(maleParts[1]));
+
+            String female = generator.getBanglaFemaleName();
+            String[] femaleParts = female.split(" ");
+            assertEquals(femaleParts.length, 2);
+            assertTrue(BanglaNames.FEMALE_FIRST_NAMES.contains(femaleParts[0]));
+            assertTrue(BanglaNames.LAST_NAMES.contains(femaleParts[1]));
+
+            String full = generator.getBanglaName();
+            String[] fullParts = full.split(" ");
+            assertEquals(fullParts.length, 2);
+            assertTrue(BanglaNames.LAST_NAMES.contains(fullParts[1]));
+        }
+    }
+
+    @Test(description = "Verify Bangla names dataset uniqueness and Bengali Unicode script")
+    public void testBanglaDatasetUniquenessAndScript() {
+        assertTrue(BanglaNames.MALE_FIRST_NAMES.size() >= 500);
+        assertTrue(BanglaNames.FEMALE_FIRST_NAMES.size() >= 500);
+        assertTrue(BanglaNames.LAST_NAMES.size() >= 300);
+
+        assertEquals(new java.util.HashSet<>(BanglaNames.MALE_FIRST_NAMES).size(), BanglaNames.MALE_FIRST_NAMES.size());
+        assertEquals(new java.util.HashSet<>(BanglaNames.FEMALE_FIRST_NAMES).size(), BanglaNames.FEMALE_FIRST_NAMES.size());
+        assertEquals(new java.util.HashSet<>(BanglaNames.LAST_NAMES).size(), BanglaNames.LAST_NAMES.size());
+
+        for (String name : BanglaNames.MALE_FIRST_NAMES) {
+            assertFalse(name.isBlank());
+            assertTrue(isBengaliOnly(name), "Non-Bengali char in male name: " + name);
+        }
+        for (String name : BanglaNames.FEMALE_FIRST_NAMES) {
+            assertFalse(name.isBlank());
+            assertTrue(isBengaliOnly(name), "Non-Bengali char in female name: " + name);
+        }
+        for (String name : BanglaNames.LAST_NAMES) {
+            assertFalse(name.isBlank());
+            assertTrue(isBengaliOnly(name), "Non-Bengali char in last name: " + name);
+        }
+    }
+
+    private boolean isBengaliOnly(String text) {
+        return text.codePoints().allMatch(cp -> cp >= 0x0980 && cp <= 0x09FF);
     }
 }

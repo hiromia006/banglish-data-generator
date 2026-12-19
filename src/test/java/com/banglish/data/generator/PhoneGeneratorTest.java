@@ -85,4 +85,48 @@ public class PhoneGeneratorTest {
     public void testGetMobileNumberNullPrefix() {
         assertThrows(IllegalArgumentException.class, () -> generator.getMobileNumber(null));
     }
+
+    // =========================================================================
+    // Direct Bangla (বাংলা) Numeral Phone Tests
+    // =========================================================================
+
+    @Test(description = "getBanglaMobileNumber generates 11 Bengali digits with valid operator prefix")
+    public void testGetBanglaMobileNumber() {
+        for (int i = 0; i < 50; i++) {
+            String mobile = generator.getBanglaMobileNumber();
+            assertNotNull(mobile);
+            assertEquals(mobile.length(), 11);
+            assertTrue(mobile.matches("^০১[৩-৯][০-৯]{8}$"),
+                    "Expected Bangla mobile number, got: " + mobile);
+        }
+        String alias = generator.getBanglaPhone();
+        assertTrue(alias.matches("^০১[৩-৯][০-৯]{8}$"));
+    }
+
+    @Test(description = "getBanglaPhoneWithCountryCode formats as +৮৮০১XXXXXXXXX")
+    public void testGetBanglaPhoneWithCountryCode() {
+        String phone = generator.getBanglaPhoneWithCountryCode();
+        assertEquals(phone.length(), 14);
+        assertTrue(phone.matches("^\\+৮৮০১[৩-৯][০-৯]{8}$"), "Unexpected format: " + phone);
+    }
+
+    @Test(description = "getBanglaMobileNumber accepts both ASCII and Bangla operator prefixes")
+    public void testGetBanglaMobileNumberWithPrefix() {
+        String fromAscii = generator.getBanglaMobileNumber("017");
+        assertTrue(fromAscii.startsWith("০১৭"));
+        assertEquals(fromAscii.length(), 11);
+
+        String fromBangla = generator.getBanglaMobileNumber("০১৮");
+        assertTrue(fromBangla.startsWith("০১৮"));
+        assertEquals(fromBangla.length(), 11);
+
+        assertThrows(IllegalArgumentException.class, () -> generator.getBanglaMobileNumber(null));
+        assertThrows(IllegalArgumentException.class, () -> generator.getBanglaMobileNumber("০১১"));
+    }
+
+    @Test(description = "getMobileNumber accepts Bangla digit operator prefix and returns ASCII digits")
+    public void testGetMobileNumberAcceptsBanglaPrefix() {
+        String mobile = generator.getMobileNumber("০১৭");
+        assertTrue(mobile.matches("^017\\d{8}$"), "Expected 017XXXXXXXX, got: " + mobile);
+    }
 }

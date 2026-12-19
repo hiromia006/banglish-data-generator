@@ -1,5 +1,6 @@
 package com.banglish.data.generator;
 
+import com.banglish.data.generator.data.BanglaNumerals;
 import com.banglish.data.generator.data.LocationData;
 import com.banglish.data.generator.model.District;
 import org.testng.annotations.BeforeMethod;
@@ -76,5 +77,26 @@ public class PostalCodeGeneratorTest {
     @Test(description = "getZipCode throws IllegalArgumentException for null district")
     public void testGetZipCodeNullDistrict() {
         assertThrows(IllegalArgumentException.class, () -> generator.getZipCode(null));
+    }
+
+    // =========================================================================
+    // Direct Bangla (বাংলা) Postal Code Tests
+    // =========================================================================
+
+    @Test(description = "getBanglaZipCode returns valid 4-digit Bangla code and supports Bangla district lookup")
+    public void testBanglaPostalCodes() {
+        for (int i = 0; i < 50; i++) {
+            String banglaZip = generator.getBanglaZipCode();
+            assertEquals(banglaZip.length(), 4);
+            assertTrue(banglaZip.matches("^[০-৯]{4}$"), "Expected 4 Bangla digits: " + banglaZip);
+            assertTrue(LocationData.getAllPostalCodes().contains(BanglaNumerals.toAsciiDigits(banglaZip)));
+        }
+        String alias = generator.getBanglaPostalCode();
+        assertTrue(alias.matches("^[০-৯]{4}$"));
+
+        String dhakaZip = generator.getBanglaZipCode("ঢাকা");
+        assertTrue(dhakaZip.matches("^[০-৯]{4}$"));
+        assertTrue(LocationData.findDistrict("Dhaka").getPostalCodes()
+                .contains(BanglaNumerals.toAsciiDigits(dhakaZip)));
     }
 }

@@ -1,5 +1,6 @@
 package com.banglish.data.generator;
 
+import com.banglish.data.generator.data.BanglaNumerals;
 import com.banglish.data.generator.data.PhonePrefixes;
 
 import java.util.Objects;
@@ -77,7 +78,8 @@ public class PhoneGenerator {
      * @throws IllegalArgumentException if the prefix is null, blank, or not in the supported operator list
      */
     public String getMobileNumber(String operatorPrefix) {
-        if (!PhonePrefixes.isValidPrefix(operatorPrefix)) {
+        String normalized = operatorPrefix == null ? null : BanglaNumerals.toAsciiDigits(operatorPrefix);
+        if (!PhonePrefixes.isValidPrefix(normalized)) {
             throw new IllegalArgumentException("Invalid operator prefix: '" + operatorPrefix +
                     "'. Must be one of: " + PhonePrefixes.OPERATOR_PREFIXES);
         }
@@ -85,6 +87,48 @@ public class PhoneGenerator {
         synchronized (random) {
             remainingDigits = random.nextInt(100_000_000);
         }
-        return String.format("%s%08d", operatorPrefix.trim(), remainingDigits);
+        return String.format("%s%08d", normalized.trim(), remainingDigits);
+    }
+
+    /**
+     * Generates an 11-digit Bangladeshi mobile number formatted in Bengali Unicode digits
+     * (e.g., {@code ০১৭১২৩৪৫৬৭৮}).
+     *
+     * @return an 11-digit Bangla mobile number string
+     */
+    public String getBanglaMobileNumber() {
+        return BanglaNumerals.toBanglaDigits(getMobileNumber());
+    }
+
+    /**
+     * Alias for {@link #getBanglaMobileNumber()}.
+     *
+     * @return an 11-digit Bangla mobile number string
+     */
+    public String getBanglaPhone() {
+        return getBanglaMobileNumber();
+    }
+
+    /**
+     * Generates an international formatted Bangladeshi mobile number using Bengali Unicode digits
+     * (e.g., {@code +৮৮০১৭১২৩৪৫৬৭৮}).
+     *
+     * @return an international phone number string with Bengali digits
+     */
+    public String getBanglaPhoneWithCountryCode() {
+        return BanglaNumerals.toBanglaDigits(getPhoneWithCountryCode());
+    }
+
+    /**
+     * Generates an 11-digit Bangladeshi mobile number formatted in Bengali Unicode digits starting
+     * with the specified 3-digit operator prefix (accepted in ASCII e.g. {@code "017"} or Bangla e.g. {@code "০১৭"}).
+     *
+     * @param operatorPrefix a recognized 3-digit operator prefix
+     * @return an 11-digit Bangla mobile number
+     * @throws IllegalArgumentException if the prefix is null, blank, or not in the supported operator list
+     */
+    public String getBanglaMobileNumber(String operatorPrefix) {
+        String normalizedPrefix = operatorPrefix == null ? null : BanglaNumerals.toAsciiDigits(operatorPrefix);
+        return BanglaNumerals.toBanglaDigits(getMobileNumber(normalizedPrefix));
     }
 }

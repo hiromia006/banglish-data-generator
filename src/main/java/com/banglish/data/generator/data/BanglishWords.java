@@ -73,6 +73,10 @@ public final class BanglishWords {
             "Office er kaj shesh kore bashay jabo.",
             "Report ta check kore apnake janachhi.",
             "Ei bishoye apnar motamot ki?",
-            "Shob documents email e pathiye diyechi."
+            "Shob documents email e pathiye diyechi.",
+            "Bangladesher protiti jelay notun sheba chalu hoyeche.",
+            "Shomoymoto prokolper kaj shompurno kora joruri.",
+            "Notun application ti bebohar kora onek shohoj.",
+            "Sondhabelay amra poribarer sathe shomoy katabo."
     );
 }
